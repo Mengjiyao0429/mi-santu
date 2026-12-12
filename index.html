@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="寻梦丝路 · 甘肃大环线交互式导览：景点查询、热门目的地选择与旅游预算规划。">
+  <meta name="description" content="寻梦丝路 · 甘肃大环线导览：热门目的地、景点查询、旅行预算与美景预览。">
   <title>寻梦丝路 · 甘肃旅游导览</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header" id="top">
-    <a class="brand" href="#top">
-      <span class="brand-mark">丝</span>
-      <span class="brand-text">寻梦丝路<small>甘肃旅游导览</small></span>
-    </a>
+    <a class="brand" href="#top"><span class="brand-mark">丝</span><span>寻梦丝路<small>甘肃旅游导览</small></span></a>
     <nav class="nav" aria-label="主导航">
-      <a href="#query">景点查询</a>
       <a href="#popular">热门目的地</a>
+      <a href="#query">景点查询</a>
       <a href="#budget">旅游预算</a>
-      <a href="#gallery">图片素材</a>
+      <a href="#gallery">美景预览</a>
     </nav>
-    <a class="header-cta" href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <a class="header-cta" href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">GitHub ↗</a>
   </header>
 
   <main>
@@ -28,45 +25,53 @@
       <div class="hero-inner">
         <p class="hero-eyebrow">GANSU · THE SILK ROAD</p>
         <h1>寻梦丝路<br><span>甘肃大环线</span></h1>
-        <p class="hero-lead">从黄河之滨到敦煌飞天，沿着丝路的足迹，<br>查询景点、挑选心仪目的地、规划属于你的旅行预算。</p>
+        <p class="hero-lead">从黄河之滨到敦煌飞天。先看人气去处，再查具体景点，<br>最后把想去的都算进一份自己的旅行预算里。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#query">开始查询景点</a>
-          <a class="btn btn-ghost" href="#budget">测算旅行预算</a>
+          <a class="btn btn-solid" href="#popular">看看热门目的地</a>
+          <a class="btn btn-line" href="#query">查景点</a>
         </div>
-        <div class="hero-stats">
-          <div><strong>14</strong><span>市州覆盖</span></div>
-          <div><strong>18</strong><span>精选景点</span></div>
-          <div><strong>22</strong><span>实景图片</span></div>
-        </div>
+        <p class="hero-meta">14 个市州 · 14 处实景景点 · 22 张照片</p>
       </div>
-      <div class="hero-scroll" aria-hidden="true">向下探索 ↓</div>
+    </section>
+
+    <section class="section section-warm" id="popular">
+      <div class="section-head">
+        <span class="eyebrow">01 / 人气</span>
+        <h2>热门目的地</h2>
+        <p>挑几处顺眼的先放进行程。评分均来自大众点评，点击卡片即可加入或取消。</p>
+      </div>
+      <div class="popular-grid" id="popularGrid"></div>
+      <div class="selection-bar">
+        <span>已选 <strong id="selectedCount">0</strong> 处 ｜ 门票合计 <strong id="ticketEstimate">¥0</strong></span>
+        <button class="btn btn-outline btn-sm" type="button" id="goBudget">去算预算 →</button>
+      </div>
     </section>
 
     <section class="section" id="query">
       <div class="section-head">
-        <span class="eyebrow">01 / QUERY</span>
+        <span class="eyebrow">02 / 查询</span>
         <h2>甘肃景点查询</h2>
-        <p>按市级、区级地区筛选，或直接搜索景点名称。点击「加入行程」即可同步到预算清单。</p>
+        <p>按市州和区县逐级筛选，也可以直接输入名称或关键词。评分为大众点评评分。</p>
       </div>
 
       <div class="filter-panel">
         <div class="filter-row">
           <label class="field field-search">
-            <span>关键词搜索</span>
-            <input type="search" id="keyword" placeholder="如：莫高窟、丹霞、牛肉面…" autocomplete="off">
+            <span>搜索关键词</span>
+            <input type="search" id="keyword" placeholder="例如：莫高窟、丹霞、牛肉面" autocomplete="off">
           </label>
           <label class="field">
-            <span>市级地区</span>
+            <span>市州</span>
             <select id="citySelect"></select>
           </label>
           <label class="field">
-            <span>区级地区</span>
+            <span>区县</span>
             <select id="districtSelect"></select>
           </label>
           <label class="field">
-            <span>景区等级</span>
+            <span>等级</span>
             <select id="levelSelect">
-              <option value="">全部等级</option>
+              <option value="">全部</option>
               <option value="5A">5A 级</option>
               <option value="4A">4A 级</option>
               <option value="免费">免费开放</option>
@@ -74,41 +79,32 @@
           </label>
         </div>
         <div class="chip-block">
-          <span class="chip-label">市级</span>
+          <span class="chip-label">市州</span>
           <div class="chips" id="cityChips"></div>
         </div>
         <div class="chip-block">
-          <span class="chip-label">区级</span>
+          <span class="chip-label">区县</span>
           <div class="chips" id="districtChips"></div>
         </div>
       </div>
 
       <div class="result-bar">
         <span id="resultCount">共 0 个景点</span>
-        <button class="link-btn" id="resetFilter" type="button">重置筛选 ↺</button>
+        <button class="link-btn" type="button" id="resetFilter">重置筛选 ↺</button>
       </div>
       <div class="spot-grid" id="spotGrid"></div>
-      <div class="empty-state" id="emptyState" hidden>没有找到匹配的景点，换个关键词试试吧。</div>
-    </section>
+      <div class="empty-state" id="emptyState" hidden>这里暂时没有收录的景点，换个地区或关键词试试。</div>
 
-    <section class="section section-alt" id="popular">
-      <div class="section-head">
-        <span class="eyebrow">02 / FAVORITES</span>
-        <h2>热门目的地选择</h2>
-        <p>青甘环线人气清单。点亮心仪的地点，它们会自动进入下方的行程与预算。</p>
-      </div>
-      <div class="popular-grid" id="popularGrid"></div>
-      <div class="selection-bar">
-        <span>已选择 <strong id="selectedCount">0</strong> 个目的地</span>
-        <button class="btn btn-primary btn-sm" type="button" id="goBudget">查看我的预算 →</button>
+      <div class="jump-next">
+        <button class="btn btn-outline btn-sm" type="button" data-jump="#budget">选好了，去算预算 ↓</button>
       </div>
     </section>
 
-    <section class="section" id="budget">
+    <section class="section section-warm" id="budget">
       <div class="section-head">
-        <span class="eyebrow">03 / BUDGET</span>
+        <span class="eyebrow">03 / 预算</span>
         <h2>我的旅游预算</h2>
-        <p>调整天数、人数与出行档次，实时估算门票、交通、住宿、餐饮与总花费。</p>
+        <p>先定天数和人数，再把想去的景点加进来。其他花费可以自己补一项，合计会跟着变。</p>
       </div>
 
       <div class="budget-layout">
@@ -128,9 +124,9 @@
           <div class="form-group">
             <span class="group-label">出行档次</span>
             <div class="style-options" id="styleOptions">
-              <button type="button" data-style="economy">经济实惠<small>¥140/晚</small></button>
-              <button type="button" class="active" data-style="comfort">舒适首选<small>¥320/晚</small></button>
-              <button type="button" data-style="premium">品质之旅<small>¥620/晚</small></button>
+              <button type="button" data-style="economy">经济<small>住宿 ¥140/晚</small></button>
+              <button type="button" class="active" data-style="comfort">舒适<small>住宿 ¥320/晚</small></button>
+              <button type="button" data-style="premium">品质<small>住宿 ¥620/晚</small></button>
             </div>
           </div>
           <div class="form-group">
@@ -138,49 +134,76 @@
             <select id="transport">
               <option value="self">自驾租车（¥260/天）</option>
               <option value="train">火车 + 当地包车（¥180/天）</option>
-              <option value="flight">飞机 + 当地跟团（¥420/天）</option>
+              <option value="flight">飞机 + 当地用车（¥420/天）</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="cap">预算上限（元，可选）</label>
+            <label for="cap">预算上限（元，可留空）</label>
             <input type="number" id="cap" min="0" step="100" placeholder="例如 8000">
+          </div>
+
+          <div class="custom-budget">
+            <h3>自己加一项预算</h3>
+            <p>比如购物、摄影、演出票，上面没列到的都可以写在这里。</p>
+            <div class="custom-inputs">
+              <input type="text" id="customName" maxlength="16" placeholder="项目名称">
+              <input type="number" id="customAmount" min="0" step="10" placeholder="金额（元）">
+              <button class="btn btn-solid btn-sm" type="button" id="addCustom">添加</button>
+            </div>
+            <ul class="custom-list" id="customList"></ul>
           </div>
         </div>
 
         <div class="budget-side">
           <div class="itinerary-card">
-            <h3>行程清单 <span id="itineraryCount">0 项</span></h3>
-            <ul id="itineraryList"></ul>
+            <h3>行程清单 <span id="itineraryCount">0 处</span></h3>
+            <ul class="itinerary-list" id="itineraryList"></ul>
+            <div class="itinerary-foot">景点门票 <strong id="itineraryTickets">¥0</strong></div>
           </div>
+
           <div class="result-card">
-            <div class="result-total">
-              <span>预计总花费</span>
-              <strong id="totalCost">¥0</strong>
-              <small id="perPerson">人均 ¥0</small>
-            </div>
-            <div class="budget-bars" id="budgetBars"></div>
-            <p class="budget-status" id="budgetStatus">选择目的地后自动计算</p>
-            <button class="btn btn-outline btn-sm" type="button" id="copyBudget">复制预算方案 ⧉</button>
+            <div class="result-head"><span id="perPerson">按 6 天 2 人估算</span></div>
+            <p class="result-hint" id="resultHint">选几处景点，或者自己加一项预算，下面就会给出合计。</p>
+            <div class="budget-bars" id="budgetBars" hidden></div>
+            <div class="result-total" id="resultTotal" hidden><span>合计</span><strong id="totalCost">¥0</strong></div>
+            <p class="budget-status" id="budgetStatus" hidden></p>
+            <button class="btn btn-outline btn-sm" type="button" id="copyBudget" hidden>复制这份预算 ⧉</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="gallery">
+    <section class="section" id="gallery">
       <div class="section-head">
-        <span class="eyebrow">04 / GALLERY</span>
-        <h2>图片素材库</h2>
-        <p>所有实景图片均可直接下载，也可复制 GitHub 原始链接用于作业或分享。</p>
+        <span class="eyebrow">04 / 风景</span>
+        <h2>美景预览</h2>
+        <p>点开一张照片看看它拍的是哪里，也可以直接跳到对应的景点条目。</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div>寻梦丝路 · 青甘大环线导览 ｜ Web 前端课程设计</div>
-    <div>图片素材来自课程作业项目，本页面为重新设计的导览首页。</div>
-    <a href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">github.com/Mengjiyao0429/mi-santu ↗</a>
+    <span>寻梦丝路 · 甘肃大环线导览</span>
+    <a href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
   </footer>
+
+  <div class="modal" id="detailModal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="美景详情">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="modal-kicker" id="modalKicker"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="modalLocate" hidden>在景点查询中查看 →</button>
+          <a class="modal-download" id="modalDownload" download>下载图片</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
