@@ -18,25 +18,93 @@ const CITIES = {
   '甘南州': ['合作市', '临潭县', '卓尼县', '舟曲县', '迭部县', '玛曲县', '碌曲县', '夏河县']
 };
 
+/* 每个景点都带更详细的信息，供二级详情展示 */
 const SPOTS = [
-  { id:'mogao', name:'莫高窟', city:'酒泉市', district:'敦煌市', level:'5A', price:238, rating:4.9, img:'mogao-cliff.jpg', tags:['世界遗产','丝路艺术'], desc:'千年壁画与彩塑凝结的敦煌艺术宝库，丝路文化的巅峰之作。' },
-  { id:'yueya', name:'鸣沙山月牙泉', city:'酒泉市', district:'敦煌市', level:'5A', price:110, rating:4.8, img:'yueya-night.jpg', tags:['沙漠奇观','日落机位'], desc:'沙山环抱中的千年清泉，夜晚灯光亮起时尤为梦幻。' },
-  { id:'danxia', name:'张掖七彩丹霞', city:'张掖市', district:'临泽县', level:'5A', price:75, rating:4.8, img:'zhangye-danxia.jpg', tags:['彩色丘陵','摄影胜地'], desc:'层理交错的山体如同打翻的调色盘，日落时分最出片。' },
-  { id:'yadan', name:'雅丹国家地质公园', city:'酒泉市', district:'敦煌市', level:'4A', price:120, rating:4.7, img:'hero-yadan.jpg', tags:['魔鬼城','雅丹地貌'], desc:'风蚀形成的土墩与沟槽连绵延伸，苍凉壮阔宛如异星。' },
-  { id:'yumen', name:'玉门关', city:'酒泉市', district:'敦煌市', level:'4A', price:40, rating:4.5, img:'yumen-gate.jpg', tags:['边关遗址','丝路驿站'], desc:'春风不度玉门关，残存的汉城墙静静诉说丝路往事。' },
-  { id:'yangguan', name:'阳关遗址', city:'酒泉市', district:'敦煌市', level:'4A', price:50, rating:4.4, img:'yangguan.jpg', tags:['边关文化','历史遗迹'], desc:'西出阳关无故人，在这里感受古丝绸之路的离别与豪情。' },
-  { id:'gucheng', name:'敦煌古城', city:'酒泉市', district:'敦煌市', level:'4A', price:60, rating:4.3, img:'dunhuang-gucheng.jpg', tags:['仿古街区','影视取景'], desc:'重现唐宋时期敦煌街市风貌，是体验丝路市井的好去处。' },
-  { id:'zhongshan', name:'兰州中山桥', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.7, img:'lanzhou-bridge-night.jpg', tags:['黄河地标','夜景'], desc:'横跨黄河的百年铁桥，夜色里灯火沿着河面铺开。' },
-  { id:'baita', name:'白塔山公园', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.6, img:'lanzhou-baita.jpg', tags:['登高望远','城市全景'], desc:'白塔耸立山顶，登高可俯瞰黄河与兰州城。' },
-  { id:'museum', name:'甘肃省博物馆', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.8, img:'gansu-museum.jpg', tags:['铜奔马','历史文博'], desc:'镇馆之宝铜奔马与大量彩陶，一眼看尽陇原历史。' },
-  { id:'mother', name:'黄河母亲雕塑', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.5, img:'lanzhou-mother.jpg', tags:['城市雕塑','黄河岸边'], desc:'以母亲与孩子象征母亲河，是黄河岸边的经典地标。' },
-  { id:'lanshan', name:'兰山夜景', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.4, img:'lanshan-night.jpg', tags:['夜景观景','城市漫步'], desc:'夜幕降临，兰州城的灯火沿着山势一层层亮起。' },
-  { id:'street', name:'兰州老街', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.3, img:'lanzhou-street.jpg', tags:['夜市美食','仿古街区'], desc:'青砖灰瓦的街巷，夜里灯笼亮起格外热闹。' },
-  { id:'noodle', name:'兰州牛肉面体验', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.7, img:'lanzhou-noodle.jpg', tags:['地方美食','清晨味道'], desc:'一清二白三红四绿五黄，是兰州最日常的一碗面。' }
+  { id:'mogao', name:'莫高窟', city:'酒泉市', district:'敦煌市', level:'5A', price:238, rating:4.9, img:'mogao-cliff.jpg',
+    tags:['世界遗产','丝路艺术'], best:'4–10 月', duration:'2–3 小时', fee:'旺季 ¥238 / 淡季 ¥140', address:'敦煌市东南 25 公里鸣沙山东麓',
+    desc:'千年壁画与彩塑凝结的敦煌艺术宝库，现存洞窟 735 个，是丝路文化的巅峰之作。',
+    tips:'实行预约参观，旺季请提前在官方渠道购票；窟内禁止拍照，请遵守讲解员安排。', more:['mogao-mural.jpg'] },
+  { id:'yueya', name:'鸣沙山月牙泉', city:'酒泉市', district:'敦煌市', level:'5A', price:110, rating:4.8, img:'yueya-night.jpg',
+    tags:['沙漠奇观','日落机位'], best:'5–10 月', duration:'2–3 小时', fee:'¥110（三日内可重复入园）', address:'敦煌市南郊 5 公里',
+    desc:'沙山环抱中的千年清泉，流沙与泉水共生不改，夜晚灯光亮起时尤为梦幻。',
+    tips:'下午进园可同时看日落与夜景；备好防沙鞋套，骑骆驼另按项目收费。', more:['mingsha-camels.jpg','mingsha-ride.jpg'] },
+  { id:'danxia', name:'张掖七彩丹霞', city:'张掖市', district:'临泽县', level:'5A', price:75, rating:4.8, img:'zhangye-danxia.jpg',
+    tags:['彩色丘陵','摄影胜地'], best:'6–9 月', duration:'2–3 小时', fee:'门票 ¥75 + 观光车 ¥20', address:'张掖市临泽县倪家营镇南台村',
+    desc:'层理交错的山体如同打翻的调色盘，是国内唯一的丹霞地貌与彩色丘陵复合区，日落时分最出片。',
+    tips:'景区内有 4 个观景台，建议乘观光车串联；雨后晴天色彩最艳丽。', more:['danxia-peak.jpg','danxia-wide.jpg','danxia-stairs.jpg'] },
+  { id:'yadan', name:'雅丹国家地质公园', city:'酒泉市', district:'敦煌市', level:'4A', price:120, rating:4.7, img:'hero-yadan.jpg',
+    tags:['魔鬼城','雅丹地貌'], best:'5–10 月', duration:'2 小时', fee:'门票 ¥120 + 观光车 ¥70', address:'敦煌市西北约 180 公里',
+    desc:'风蚀形成的土墩与沟槽连绵延伸，苍凉壮阔宛如异星，因大风呼啸又称"魔鬼城"。',
+    tips:'距离市区较远，通常与玉门关、阳关安排在同一天；日落前光线最立体。', more:['yadan-peacock.jpg'] },
+  { id:'yumen', name:'玉门关', city:'酒泉市', district:'敦煌市', level:'4A', price:40, rating:4.5, img:'yumen-gate.jpg',
+    tags:['边关遗址','丝路驿站'], best:'4–10 月', duration:'1 小时', fee:'¥40', address:'敦煌市西北约 90 公里戈壁',
+    desc:'春风不度玉门关，残存的汉长城与烽燧静静诉说着丝路往昔。', tips:'与雅丹、阳关同 direction 游览，注意防晒补水。', more:[] },
+  { id:'yangguan', name:'阳关遗址', city:'酒泉市', district:'敦煌市', level:'4A', price:50, rating:4.4, img:'yangguan.jpg',
+    tags:['边关文化','历史遗迹'], best:'4–10 月', duration:'1 小时', fee:'¥50', address:'敦煌市西南约 70 公里阳关镇',
+    desc:'西出阳关无故人，在这里感受古丝绸之路的离别与豪情。', tips:'可体验仿古出关仪式，景区内有烽燧遗址。', more:[] },
+  { id:'gucheng', name:'敦煌古城', city:'酒泉市', district:'敦煌市', level:'4A', price:60, rating:4.3, img:'dunhuang-gucheng.jpg',
+    tags:['仿古街区','影视取景'], best:'全年', duration:'1–2 小时', fee:'¥60', address:'敦煌市西南约 15 公里',
+    desc:'重现唐宋时期敦煌街市风貌，是多部影视作品的取景地。', tips:'适合拍照，可与阳关顺路安排。', more:['gucheng-camel.jpg','dunhuang-lamb.jpg'] },
+  { id:'zhongshan', name:'兰州中山桥', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.7, img:'lanzhou-bridge-night.jpg',
+    tags:['黄河地标','夜景'], best:'全年', duration:'1 小时', fee:'免费开放', address:'兰州市城关区滨河中路白塔山下',
+    desc:'横跨黄河的百年铁桥，1909 年建成，是兰州最深入人心的城市地标，夜色里灯火沿着河面铺开。',
+    tips:'傍晚到夜间灯光最佳；桥北可顺路上白塔山公园。', more:['lanzhou-bridge-dusk.jpg','lanzhou-bridge-dusk.jpg'] },
+  { id:'baita', name:'白塔山公园', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.6, img:'lanzhou-baita.jpg',
+    tags:['登高望远','城市全景'], best:'4–10 月', duration:'1–2 小时', fee:'免费开放', address:'兰州市城关区白塔山路 1 号',
+    desc:'白塔耸立山顶，登高可俯瞰黄河与兰州城，山下即中山桥，是俯瞰金城全景的首选。',
+    tips:'从中山桥北端步行上山约 20 分钟；清晨人少适合拍照。', more:['baita-aerial.jpg','baita-river.jpg'] },
+  { id:'museum', name:'甘肃省博物馆', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.8, img:'gansu-museum.jpg',
+    tags:['铜奔马','历史文博'], best:'全年', duration:'2 小时', fee:'免费（需预约）', address:'兰州市七里河区西津西路 3 号',
+    desc:'镇馆之宝铜奔马与大量彩陶、佛教艺术品，一眼看尽陇原大地的千年历史。',
+    tips:'周一闭馆，需提前预约；建议预留 2 小时慢慢看。', more:['gansu-museum-wide.jpg','gansu-museum-wide.jpg'] },
+  { id:'mother', name:'黄河母亲雕塑', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.5, img:'lanzhou-mother.jpg',
+    tags:['城市雕塑','黄河岸边'], best:'全年', duration:'30 分钟', fee:'免费开放', address:'兰州市七里河区滨河路中段',
+    desc:'以母亲与孩子象征母亲河，是黄河风情线上最具代表性的城市雕塑。', tips:'与中山桥同在滨河路，可步行串联游览。', more:['lanzhou-mother.jpg'] },
+  { id:'lanshan', name:'兰山夜景', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.4, img:'lanshan-night.jpg',
+    tags:['夜景观景','城市漫步'], best:'4–10 月', duration:'1–2 小时', fee:'免费开放', address:'兰州市城关区兰山公园',
+    desc:'夜幕降临，兰州城的灯火沿着山势一层层亮起，是俯瞰金城夜色最好的地方。',
+    tips:'可乘缆车上山；山风较凉，夜里注意添衣。', more:['lanshan-cloud.jpg'] },
+  { id:'street', name:'兰州老街', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.3, img:'lanzhou-street.jpg',
+    tags:['夜市美食','仿古街区'], best:'全年', duration:'1–2 小时', fee:'免费开放', address:'兰州市七里河区马滩',
+    desc:'青砖灰瓦的街巷，夜里灯笼亮起格外热闹，是集美食与夜景于一体的仿古街区。', tips:'傍晚后人最多，小吃集中在主街两侧。', more:['lanzhou-street-night.jpg'] },
+  { id:'noodle', name:'兰州牛肉面体验', city:'兰州市', district:'城关区', level:'免费', price:0, rating:4.7, img:'lanzhou-noodle.jpg',
+    tags:['地方美食','清晨味道'], best:'全年', duration:'40 分钟', fee:'约 ¥15–25 / 碗', address:'兰州市城关区各大牛肉面馆',
+    desc:'一清二白三红四绿五黄，是兰州最日常的一碗面，也是这座城市清晨的仪式感。',
+    tips:'多数面馆下午两点后歇业，想吃正宗的要趁早。', more:[] },
+  { id:'tower', name:'黄河楼', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.2, img:'lanzhou-tower.jpg',
+    tags:['仿古楼阁','黄河风光'], best:'全年', duration:'1 小时', fee:'登楼以现场为准', address:'兰州市七里河区黄河岸边',
+    desc:'黄河岸边的仿古楼阁，登楼远眺水色天光，是黄河风情线上的新地标。', tips:'与黄河母亲雕塑、兰州老街顺路。', more:['lanzhou-tower-day.jpg'] },
+  { id:'danxia-ice', name:'冰沟丹霞', city:'张掖市', district:'肃南县', level:'4A', price:60, rating:4.6, img:'danxia-bridge.jpg',
+    tags:['丹霞地貌','宫殿式'], best:'5–9 月', duration:'2 小时', fee:'¥60', address:'张掖市肃南县康乐乡',
+    desc:'以"宫殿式"丹霞著称，窗棂宫殿式地貌造型奇特，与七彩丹霞相距不远却风格迥异。',
+    tips:'游客比七彩丹霞少，适合安静看地貌；可与七彩丹霞安排同一天。', more:['danxia-stairs.jpg'] },
+  { id:'danxia-town', name:'丹霞口文旅小镇', city:'张掖市', district:'临泽县', level:'免费', price:0, rating:4.2, img:'danxia-gate.jpg',
+    tags:['民俗街区','夜市'], best:'5–10 月', duration:'1–2 小时', fee:'免费开放', address:'张掖市临泽县丹霞口',
+    desc:'七彩丹霞景区旁的文旅小镇，汇集小吃、民俗表演与特色住宿，是游丹霞后的落脚处。',
+    tips:'晚间有民俗演出，旺季建议提前订房。', more:[] }
 ];
 
-const POPULAR_IDS = ['mogao', 'yueya', 'danxia', 'yadan', 'zhongshan', 'museum', 'gucheng', 'yumen'];
+/* 兰州、张掖的二级介绍页数据 */
+const CITY_PAGES = {
+  '兰州市': {
+    img: 'lanzhou-baita.jpg',
+    lead: '甘肃省会，黄河唯一穿城而过的城市。白塔山与中山桥隔河相望，一碗牛肉面从清晨开始。',
+    districts: [
+      { name: '城关区', note: '黄河风情线核心', ids: ['zhongshan','baita','lanshan','noodle'] },
+      { name: '七里河区', note: '文博与街区', ids: ['museum','mother','street','tower'] }
+    ]
+  },
+  '张掖市': {
+    img: 'zhangye-danxia.jpg',
+    lead: '古称甘州，"不望祁连山顶雪，错把张掖当江南"。七彩丹霞与冰沟丹霞是这里最亮眼的名片。',
+    districts: [
+      { name: '临泽县', note: '七彩丹霞所在地', ids: ['danxia','danxia-town'] },
+      { name: '肃南县', note: '裕固族风情与冰沟丹霞', ids: ['danxia-ice'] }
+    ]
+  }
+};
 
+const POPULAR_IDS = ['mogao','yueya','danxia','museum','zhongshan','yadan','baita','noodle','danxia-ice','mother'];
 const GALLERY = [
   { file:'hero-yadan.jpg', title:'雅丹地貌', desc:'风蚀出的土墩与沟槽，在日落时像一片金色迷宫。', spot:'yadan' },
   { file:'mingsha-camels.jpg', title:'鸣沙山驼队', desc:'驼队沿着沙脊缓慢前行，是敦煌最经典的画面之一。', spot:'yueya' },
@@ -49,21 +117,34 @@ const GALLERY = [
   { file:'yadan-peacock.jpg', title:'雅丹孔雀', desc:'风蚀土丘形似孔雀，是雅丹群里最出名的造型。', spot:'yadan' },
   { file:'mingsha-ride.jpg', title:'沙漠骑驼', desc:'骑骆驼穿越沙丘，感受鸣沙山的风与声响。', spot:'yueya' },
   { file:'gucheng-camel.jpg', title:'古城驼铃', desc:'驼队从城门缓缓走过，街市重现旧时模样。', spot:'gucheng' },
-  { file:'dunhuang-lamb.jpg', title:'敦煌味道', desc:'敦煌羊肉与面食，是丝路旅途里扎实的一餐。', spot:'' },
   { file:'lanzhou-bridge-night.jpg', title:'中山桥夜景', desc:'黄河上的百年铁桥，夜色里灯火沿河铺开。', spot:'zhongshan' },
   { file:'lanzhou-baita.jpg', title:'白塔山', desc:'白塔耸立山顶，登高可俯瞰黄河与兰州城。', spot:'baita' },
   { file:'lanzhou-mother.jpg', title:'黄河母亲', desc:'黄河岸边的雕塑，以母亲与孩子象征母亲河。', spot:'mother' },
   { file:'gansu-museum.jpg', title:'甘肃省博物馆', desc:'从铜奔马到彩陶，一眼看尽陇原的历史。', spot:'museum' },
   { file:'zhangye-danxia.jpg', title:'七彩丹霞', desc:'彩色丘陵层层叠叠，像大地铺开的调色盘。', spot:'danxia' },
   { file:'danxia-peak.jpg', title:'丹霞山峦', desc:'山脊起伏，色带随着光线不断变换。', spot:'danxia' },
+  { file:'danxia-wide.jpg', title:'丹霞全景', desc:'登高远望，彩色山峦一直铺到天边。', spot:'danxia' },
+  { file:'danxia-bridge.jpg', title:'冰沟丹霞', desc:'宫殿式丹霞与山中栈道，可近距离看地貌纹理。', spot:'danxia-ice' },
+  { file:'danxia-stairs.jpg', title:'丹霞栈道', desc:'木栈道蜿蜒穿行于彩色丘陵之间。', spot:'danxia' },
   { file:'lanshan-night.jpg', title:'兰山夜景', desc:'华灯初上，兰州城的灯火沿着山势亮起。', spot:'lanshan' },
   { file:'lanzhou-noodle.jpg', title:'兰州牛肉面', desc:'一清二白三红四绿五黄，是兰州的清晨味道。', spot:'noodle' },
   { file:'lanzhou-street.jpg', title:'兰州老街', desc:'青砖灰瓦的街巷，夜里灯笼亮起格外热闹。', spot:'street' },
-  { file:'lanzhou-tower.jpg', title:'黄河楼', desc:'黄河岸边的仿古楼阁，登楼远眺水色天光。', spot:'' }
+  { file:'lanzhou-tower.jpg', title:'黄河楼', desc:'黄河岸边的仿古楼阁，登楼远眺水色天光。', spot:'tower' },
+  { file:'baita-aerial.jpg', title:'白塔山俯瞰', desc:'从空中看白塔山与黄河，城市格局一目了然。', spot:'baita' },
+  { file:'gansu-museum-wide.jpg', title:'博物馆展厅', desc:'展厅里陈列着从彩陶到铜奔马的陇原文物。', spot:'museum' },
+  { file:'lanzhou-bridge-dusk.jpg', title:'中山桥暮色', desc:'暮色中的铁桥与白塔山，是兰州最经典的构图。', spot:'zhongshan' },
+  { file:'danxia-gate.jpg', title:'丹霞口小镇', desc:'丹霞景区旁的文旅小镇，民俗与烟火气兼具。', spot:'danxia-town' },
+  { file:'dunhuang-lamb.jpg', title:'敦煌味道', desc:'敦煌羊肉与面食，是丝路旅途里扎实的一餐。', spot:'' },
+  { file:'lanzhou-street-night.jpg', title:'老街夜色', desc:'夜里的兰州老街灯笼高挂，人来人往。', spot:'street' },
+  { file:'lanshan-cloud.jpg', title:'兰山云海', desc:'云雾漫过兰山，城市若隐若现。', spot:'lanshan' },
+  { file:'lanzhou-tower-day.jpg', title:'黄河楼白日', desc:'晴天里的仿古楼阁，飞檐与河水相映。', spot:'tower' },
+  { file:'baita-river.jpg', title:'白塔与黄河', desc:'白塔山下的黄河水静静流过。', spot:'baita' }
 ];
 
-const state = { selected: new Set(), custom: [], style: 'comfort', currentSpot: '' };
+const TRANSPORT_PRESET = { self:260, train:180, flight:420 };
+const state = { selected: new Set(), custom: [] };
 const $ = (id) => document.getElementById(id);
+const spotById = (id) => SPOTS.find(s => s.id === id);
 const money = (n) => '¥' + Math.round(n).toLocaleString('zh-CN');
 
 function toast(msg) {
@@ -74,23 +155,169 @@ function toast(msg) {
   toast.timer = setTimeout(() => el.classList.remove('show'), 2000);
 }
 
+/* ---------- 详情层 ---------- */
+function openLayer(html) {
+  $('layerBody').innerHTML = html;
+  $('layer').hidden = false;
+  $('layer').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeLayer() {
+  $('layer').hidden = true;
+  $('layer').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function openSpot(id) {
+  const s = spotById(id);
+  if (!s) return;
+  const added = state.selected.has(id);
+  const more = s.more.filter(f => {
+    const src = IMG_BASE + f;
+    return src; // 图片已在素材目录，直接使用
+  }).map(f => `<img src="${IMG_BASE}${f}" alt="${s.name} 实景" data-photo="${f}">`).join('');
+  openLayer(`
+    <div class="detail-head">
+      <img src="${IMG_BASE}${s.img}" alt="${s.name}">
+      <div class="intro">
+        <span class="detail-kicker">${s.city} · ${s.district} · ${s.level === '免费' ? '免费开放' : s.level + ' 级景区'}</span>
+        <h2>${s.name}</h2>
+        <div class="detail-score">大众点评 <b>${s.rating}</b> ｜ ${s.price ? money(s.price) + '/人' : '免门票'}</div>
+        <div class="detail-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <p>${s.desc}</p>
+      <div class="fact-grid">
+        <div class="fact"><span>最佳季节</span><strong>${s.best}</strong></div>
+        <div class="fact"><span>建议时长</span><strong>${s.duration}</strong></div>
+        <div class="fact"><span>门票参考</span><strong>${s.fee}</strong></div>
+        <div class="fact"><span>所在位置</span><strong>${s.district}</strong></div>
+      </div>
+      <p class="tips"><b>地址：</b>${s.address}</p>
+      <p class="tips">${s.tips}</p>
+      ${more ? `<div class="detail-gallery">${more}</div>` : ''}
+      <div class="detail-actions">
+        <button class="btn btn-solid btn-sm" type="button" data-add-detail="${s.id}">${added ? '✓ 已在行程中（点击取消）' : '+ 加入行程'}</button>
+        <button class="btn btn-outline btn-sm" type="button" data-close>返回</button>
+      </div>
+    </div>`);
+}
+
+function openCity(name) {
+  const c = CITY_PAGES[name];
+  if (!c) return;
+  const blocks = c.districts.map(d => {
+    const spots = d.ids.map(spotById).filter(Boolean);
+    return `<div class="district">
+      <div class="district-head"><h3>${d.name}</h3><span>${d.note} · ${spots.length} 处</span></div>
+      <div class="city-spots">${spots.map(s => `
+        <div class="city-spot" data-detail="${s.id}">
+          <img src="${IMG_BASE}${s.img}" alt="${s.name}">
+          <div class="info"><strong>${s.name}</strong><small>大众点评 ${s.rating} · ${s.price ? money(s.price) : '免费'}</small></div>
+          <span class="go">›</span>
+        </div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const total = c.districts.reduce((n, d) => n + d.ids.length, 0);
+  openLayer(`
+    <div class="city-hero">
+      <img src="${IMG_BASE}${c.img}" alt="${name}">
+      <div class="title"><span>GANSU · CITY GUIDE</span><h2>${name}</h2></div>
+    </div>
+    <p class="city-intro">${c.lead}</p>
+    <div class="city-body">
+      <div class="city-summary"><span>收录 <b>${total}</b> 处景点</span><span>覆盖 <b>${c.districts.length}</b> 个区县</span><span>点景点查看详细介绍</span></div>
+      ${blocks}
+      <div class="detail-actions">
+        <button class="btn btn-outline btn-sm" type="button" data-city-query="${name}">在景点查询中筛选 ${name} →</button>
+        <button class="btn btn-outline btn-sm" type="button" data-close>返回</button>
+      </div>
+    </div>`);
+}
+
+function openPhoto(file, title, desc, spotId) {
+  openLayer(`
+    <div class="photo-panel">
+      <img src="${IMG_BASE}${file}" alt="${title}">
+      <div class="photo-info">
+        <span class="detail-kicker">实景照片</span>
+        <h2>${title}</h2>
+        <p>${desc}</p>
+        <div class="photo-actions">
+          ${spotId ? `<button class="btn btn-outline btn-sm" type="button" data-detail="${spotId}">查看景点详情 →</button>` : ''}
+          <a href="${IMG_BASE}${file}" download>下载图片</a>
+        </div>
+      </div>
+    </div>`);
+}
+
+/* ---------- 顶部下拉 ---------- */
+function buildDropdowns() {
+  const ranked = POPULAR_IDS.map(spotById).filter(Boolean).sort((a, b) => b.rating - a.rating);
+  $('dropPopular').innerHTML = `
+    <div class="drop-head"><b>热门目的地</b><span>按大众点评评分排序</span></div>
+    <div class="drop-list">${ranked.map((s, i) => `
+      <button class="drop-row" type="button" data-detail="${s.id}">
+        <span class="drop-rank">${i + 1}</span>
+        <img src="${IMG_BASE}${s.img}" alt="">
+        <span class="txt"><strong>${s.name}</strong><small>${s.city} · ${s.district}</small></span>
+        <span class="drop-score">大众点评 <b>${s.rating}</b></span>
+      </button>`).join('')}</div>
+    <div class="drop-foot">共 ${ranked.length} 处 · 点击查看详情，评分来自大众点评</div>`;
+
+  const cityNames = Object.keys(CITIES);
+  $('dropCities').innerHTML = `
+    <div class="drop-head"><b>甘肃市州</b><span>全部 ${cityNames.length} 个市州 · 点击查看景点</span></div>
+    <div class="drop-grid">${cityNames.map(c => `
+      <button class="drop-city${CITY_PAGES[c] ? ' hot' : ''}" type="button" data-city-query="${c}">${c}${CITY_PAGES[c] ? ' ★' : ''}</button>`).join('')}</div>
+    <div class="drop-foot">带 ★ 的城市有专题介绍页，也可在下方卡片点开。</div>`;
+}
+
+/* ---------- 热门 ---------- */
+function renderPopular() {
+  const ranked = POPULAR_IDS.map(spotById).filter(Boolean).sort((a, b) => b.rating - a.rating);
+  $('popularGrid').innerHTML = ranked.map((s, i) => {
+    const added = state.selected.has(s.id);
+    return `<article class="popular-card${added ? ' added' : ''}" data-detail="${s.id}" tabindex="0" role="button">
+      <div class="thumb"><img src="${IMG_BASE}${s.img}" alt="${s.name}" loading="lazy">
+        <span class="popular-rank">${i + 1}</span><span class="popular-kind">景点</span></div>
+      <div class="popular-body">
+        <h3>${s.name}</h3>
+        <div class="popular-place">${s.city} · ${s.district}</div>
+        <div class="popular-foot">
+          <span class="dp-score">大众点评 <b>${s.rating}</b></span>
+          <button class="pick" type="button" data-add="${s.id}">${added ? '已加入' : '+ 加入行程'}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('') + Object.keys(CITY_PAGES).map((name, i) => `
+    <article class="popular-card is-city" data-city="${name}" tabindex="0" role="button">
+      <div class="thumb"><img src="${IMG_BASE}${CITY_PAGES[name].img}" alt="${name}" loading="lazy">
+        <span class="popular-rank">${ranked.length + i + 1}</span><span class="popular-kind">城市专题</span></div>
+      <div class="popular-body">
+        <h3>${name}</h3>
+        <div class="popular-place">按区县查看景点 · 点击进入介绍</div>
+        <div class="popular-foot"><span class="dp-score">${CITY_PAGES[name].districts.length} 个区县</span><span class="pick">查看介绍 →</span></div>
+      </div>
+    </article>`).join('');
+}
+
 /* ---------- 查询 ---------- */
 function initFilters() {
   $('citySelect').innerHTML = '<option value="">全部市州</option>' + Object.keys(CITIES).map(c => `<option value="${c}">${c}</option>`).join('');
   $('cityChips').innerHTML = ['全部', ...Object.keys(CITIES)].map(c => `<button type="button" class="chip${c === '全部' ? ' active' : ''}" data-city="${c === '全部' ? '' : c}">${c}</button>`).join('');
   updateDistricts();
 }
-
 function updateDistricts() {
   const city = $('citySelect').value;
   const list = city ? CITIES[city] : [];
   $('districtSelect').innerHTML = '<option value="">全部区县</option>' + list.map(d => `<option value="${d}">${d}</option>`).join('');
   $('districtSelect').disabled = !city;
   $('districtChips').innerHTML = city
-    ? list.map(d => `<button type="button" class="chip" data-district="${d}">${d}</button>`).join('')
-    : '<span style="font-size:12px;color:var(--ink-soft)">先选市州，这里会展开对应的区县</span>';
+    ? `<button type="button" class="chip hint" data-city="${city}">${city} 全部</button>` + list.map(d => `<button type="button" class="chip" data-district="${d}">${d}</button>`).join('')
+    : '<span style="font-size:11px;color:var(--ink-soft)">先选市州，这里会展开对应的区县</span>';
 }
-
 function renderSpots() {
   const kw = $('keyword').value.trim().toLowerCase();
   const city = $('citySelect').value;
@@ -105,7 +332,7 @@ function renderSpots() {
   $('emptyState').hidden = list.length > 0;
   $('spotGrid').innerHTML = list.map(s => {
     const added = state.selected.has(s.id);
-    return `<article class="spot-card" data-spot="${s.id}">
+    return `<article class="spot-card" data-detail="${s.id}" tabindex="0" role="button">
       <img src="${IMG_BASE}${s.img}" alt="${s.name}" loading="lazy">
       <div class="spot-body">
         <div class="spot-title"><h3>${s.name}</h3><span class="dp-score">大众点评 <b>${s.rating}</b></span></div>
@@ -117,84 +344,25 @@ function renderSpots() {
     </article>`;
   }).join('');
 }
-
-function renderPopular() {
-  $('popularGrid').innerHTML = POPULAR_IDS.map(id => {
-    const s = SPOTS.find(x => x.id === id);
-    const added = state.selected.has(id);
-    return `<article class="popular-card${added ? ' selected' : ''}" data-pick="${id}" tabindex="0" role="button" aria-pressed="${added}">
-      <img src="${IMG_BASE}${s.img}" alt="${s.name}" loading="lazy">
-      <div class="popular-body">
-        <h3>${s.name}</h3>
-        <div class="popular-place">${s.city} · ${s.district}</div>
-        <div class="popular-foot">
-          <span class="dp-score">大众点评 <b>${s.rating}</b></span>
-          <span class="price">${s.price ? money(s.price) + '/人' : '免门票'}</span>
-          <span class="pick">${added ? '已加入' : '加入行程'}</span>
-        </div>
-      </div>
-    </article>`;
-  }).join('');
+function filterByCity(name) {
+  closeLayer();
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('open'));
+  $('keyword').value = '';
+  $('citySelect').value = name;
+  $('districtSelect').value = '';
+  $('levelSelect').value = '';
+  updateDistricts();
+  document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.toggle('active', c.dataset.city === name));
+  renderSpots();
+  $('query').scrollIntoView({ behavior: 'smooth' });
 }
 
-function calcBudget() {
-  const days = Number($('days').value);
-  const people = Number($('people').value);
-  const cap = Number($('cap').value) || 0;
-  $('perPerson').textContent = `按 ${days} 天 ${people} 人估算`;
-  $('daysValue').textContent = days + ' 天';
-
-  const hasPlan = state.selected.size > 0 || state.custom.length > 0;
-  $('resultHint').hidden = hasPlan;
-  $('budgetBars').hidden = !hasPlan;
-  $('resultTotal').hidden = !hasPlan;
-  $('copyBudget').hidden = !hasPlan;
-
-  if (!hasPlan) {
-    $('budgetStatus').hidden = true;
-    return;
-  }
-
-  const tickets = SPOTS.filter(s => state.selected.has(s.id)).reduce((sum, s) => sum + s.price, 0) * people;
-  $('ticketEstimate').textContent = money(tickets);
-  const styleRates = { economy: { hotel:140, food:80 }, comfort: { hotel:320, food:150 }, premium: { hotel:620, food:260 } };
-  const travelRates = { self:260, train:180, flight:420 };
-  const rate = styleRates[state.style];
-  const transport = Math.round(travelRates[$('transport').value] * days * (1 + (people - 1) * 0.35));
-  const hotel = rate.hotel * Math.ceil(people / 2) * Math.max(0, days - 1);
-  const food = rate.food * people * days;
-  const other = Math.round((tickets + transport + hotel + food) * 0.08);
-  const customSum = state.custom.reduce((sum, item) => sum + item.amount, 0);
-  const total = tickets + transport + hotel + food + other + customSum;
-  const parts = [
-    ['门票', tickets, 'c1'], ['交通', transport, 'c2'], ['住宿', hotel, 'c3'],
-    ['餐饮', food, 'c4'], ['杂费', other, 'c5'],
-    ...state.custom.map(item => [item.name, item.amount, 'c6'])
-  ];
-
-  $('itineraryTickets').textContent = money(tickets);
-  $('totalCost').textContent = money(total);
-  $('budgetBars').innerHTML = parts.map(([label, val, cls]) => `
-    <div class="bar-row"><span>${label}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${total ? Math.max(1, val / total * 100) : 0}%"></div></div><span>${money(val)}</span></div>`).join('');
-
-  const status = $('budgetStatus');
-  status.hidden = !cap;
-  if (cap > 0) {
-    status.textContent = total > cap ? `比上限多 ${money(total - cap)}，可以减少天数或调低档次。` : `在上限以内，还差 ${money(cap - total)} 用完预算。`;
-    status.classList.toggle('warn', total > cap);
-  }
-}
-
-/* ---------- 行程与自定义预算 ---------- */
+/* ---------- 行程与预算 ---------- */
 function toggleSpot(id) {
   if (state.selected.has(id)) state.selected.delete(id);
   else state.selected.add(id);
-  renderSpots();
-  renderPopular();
-  renderItinerary();
-  calcBudget();
+  renderPopular(); renderSpots(); renderItinerary(); calcBudget();
 }
-
 function renderItinerary() {
   const list = SPOTS.filter(s => state.selected.has(s.id));
   $('itineraryCount').textContent = list.length + ' 处';
@@ -208,10 +376,50 @@ function renderItinerary() {
       </li>`).join('')
     : '<li class="itinerary-empty">还没有选景点，点上面的卡片就能加进来。</li>';
 }
-
 function renderCustom() {
   $('customList').innerHTML = state.custom.map(c => `
-    <li><span>${c.name}</span><span>${money(c.amount)}</span><button type="button" data-custom-remove="${c.id}" aria-label="删除 ${c.name}">×</button></li>`).join('');
+    <li><span>${c.name}</span><span>${money(c.amount)} <button type="button" data-custom-remove="${c.id}" aria-label="删除 ${c.name}">×</button></span></li>`).join('');
+}
+function calcBudget() {
+  const days = Number($('days').value) || 1;
+  const people = Number($('people').value) || 1;
+  const cap = Number($('cap').value) || 0;
+  $('perPerson').textContent = `按 ${days} 天 ${people} 人估算`;
+  $('daysValue').textContent = days + ' 天';
+
+  const hasPlan = state.selected.size > 0 || state.custom.length > 0;
+  $('resultHint').hidden = hasPlan;
+  $('budgetBars').hidden = !hasPlan;
+  $('resultTotal').hidden = !hasPlan;
+  $('copyBudget').hidden = !hasPlan;
+  if (!hasPlan) { $('budgetStatus').hidden = true; $('ticketEstimate').textContent = money(0); return; }
+
+  const tickets = SPOTS.filter(s => state.selected.has(s.id)).reduce((sum, s) => sum + s.price, 0) * people;
+  $('ticketEstimate').textContent = money(tickets);
+  const transportRate = Number($('transportRate').value) || 0;
+  const hotelRate = Number($('hotelRate').value) || 0;
+  const foodRate = Number($('foodRate').value) || 0;
+  const transport = transportRate * days;
+  const hotel = hotelRate * Math.ceil(people / 2) * Math.max(0, days - 1);
+  const food = foodRate * people * days;
+  const customSum = state.custom.reduce((sum, item) => sum + item.amount, 0);
+  const total = tickets + transport + hotel + food + customSum;
+  const parts = [
+    ['门票', tickets, 'c1'], ['交通', transport, 'c2'], ['住宿', hotel, 'c3'],
+    ['餐饮', food, 'c4'],
+    ...state.custom.map(item => [item.name, item.amount, 'c5'])
+  ];
+  $('itineraryTickets').textContent = money(tickets);
+  $('totalCost').textContent = money(total);
+  $('budgetBars').innerHTML = parts.map(([label, val, cls]) => `
+    <div class="bar-row"><span>${label}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${total ? Math.max(1, val / total * 100) : 0}%"></div></div><span>${money(val)}</span></div>`).join('');
+
+  const status = $('budgetStatus');
+  status.hidden = !cap;
+  if (cap > 0) {
+    status.textContent = total > cap ? `比上限多 ${money(total - cap)}，可以调低单价或减少天数。` : `在上限以内，还差 ${money(cap - total)} 用完预算。`;
+    status.classList.toggle('warn', total > cap);
+  }
 }
 
 /* ---------- 美景预览 ---------- */
@@ -220,54 +428,27 @@ function renderGallery() {
     <figure class="gallery-item" data-gallery="${i}" tabindex="0" role="button">
       <img src="${IMG_BASE}${item.file}" alt="${item.title}" loading="lazy">
       <figcaption class="gallery-caption">
-        <h3>${item.title}</h3>
-        <p>${item.desc}</p>
-        <small>点击查看大图 ${item.spot ? '与所在景点' : ''}</small>
+        <h3>${item.title}</h3><p>${item.desc}</p>
+        <small>点击查看大图${item.spot ? '与所在景点' : ''}</small>
       </figcaption>
     </figure>`).join('');
 }
 
-function openGallery(i) {
-  const item = GALLERY[i];
-  state.currentSpot = item.spot;
-  $('modalImg').src = IMG_BASE + item.file;
-  $('modalImg').alt = item.title;
-  $('modalKicker').textContent = '实景照片';
-  $('modalTitle').textContent = item.title;
-  $('modalDesc').textContent = item.desc;
-  $('modalDownload').href = IMG_BASE + item.file;
-  $('modalDownload').setAttribute('download', item.file);
-  $('modalLocate').hidden = !item.spot;
-  $('detailModal').hidden = false;
-  $('detailModal').setAttribute('aria-hidden', 'false');
-}
-
-function closeGallery() {
-  $('detailModal').hidden = true;
-  $('detailModal').setAttribute('aria-hidden', 'true');
-}
-
-function locateSpot() {
-  const id = state.currentSpot;
-  const spot = SPOTS.find(s => s.id === id);
-  if (!spot) return;
-  closeGallery();
-  $('keyword').value = spot.name;
-  $('citySelect').value = '';
-  $('districtSelect').value = '';
-  $('levelSelect').value = '';
-  updateDistricts();
-  document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.toggle('active', c.dataset.city === ''));
-  renderSpots();
-  $('query').scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => {
-    const card = document.querySelector(`[data-spot="${id}"]`);
-    if (card) { card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2200); }
-  }, 500);
-}
-
 /* ---------- 事件 ---------- */
 function bindEvents() {
+  // 导航下拉：悬停由 CSS 处理，点击用于触屏与键盘
+  document.querySelectorAll('.nav-item > .nav-link').forEach(btn => btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    document.querySelectorAll('.nav-item').forEach(n => { if (n !== item) n.classList.remove('open'); });
+    item.classList.toggle('open');
+  }));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('open'));
+  });
+  document.querySelectorAll('[data-scroll]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelector(btn.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+  }));
+
   $('keyword').addEventListener('input', renderSpots);
   $('citySelect').addEventListener('change', () => { updateDistricts(); renderSpots(); });
   $('districtSelect').addEventListener('change', renderSpots);
@@ -280,7 +461,7 @@ function bindEvents() {
   });
   $('cityChips').addEventListener('click', e => {
     const chip = e.target.closest('[data-city]');
-    if (!chip) return;
+    if (!chip || !chip.dataset.city) return;
     $('citySelect').value = chip.dataset.city;
     document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.toggle('active', c === chip));
     updateDistricts(); renderSpots();
@@ -289,42 +470,46 @@ function bindEvents() {
     const chip = e.target.closest('[data-district]');
     if (!chip) return;
     $('districtSelect').value = chip.dataset.district;
-    document.querySelectorAll('#districtChips .chip').forEach(c => c.classList.toggle('active', c === chip));
     renderSpots();
   });
-  $('spotGrid').addEventListener('click', e => {
-    const btn = e.target.closest('[data-add]');
-    if (btn) toggleSpot(btn.dataset.add);
+
+  // 卡片点击：区分"加入行程"与"查看详情"
+  document.addEventListener('click', e => {
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) { e.stopPropagation(); toggleSpot(addBtn.dataset.add); return; }
+    const detail = e.target.closest('[data-detail]');
+    if (detail) { openSpot(detail.dataset.detail); return; }
+    const city = e.target.closest('[data-city]');
+    if (city) { openCity(city.dataset.city); return; }
+    const cityQuery = e.target.closest('[data-city-query]');
+    if (cityQuery) { filterByCity(cityQuery.dataset.cityQuery); return; }
+    const addDetail = e.target.closest('[data-add-detail]');
+    if (addDetail) { toggleSpot(addDetail.dataset.addDetail); openSpot(addDetail.dataset.addDetail); return; }
+    const photo = e.target.closest('[data-photo]');
+    if (photo) { openPhoto(photo.dataset.photo, '实景照片', '景点实拍照片。', ''); return; }
+    if (e.target.closest('[data-close]')) { closeLayer(); }
   });
-  $('popularGrid').addEventListener('click', e => {
-    const card = e.target.closest('[data-pick]');
-    if (card) toggleSpot(card.dataset.pick);
-  });
-  $('popularGrid').addEventListener('keydown', e => {
+  document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const card = e.target.closest('[data-pick]');
-    if (card) { e.preventDefault(); toggleSpot(card.dataset.pick); }
+    const el = e.target.closest('[data-detail], [data-city], [data-city-query]');
+    if (el && !e.target.closest('button')) { e.preventDefault(); el.click(); }
   });
   $('itineraryList').addEventListener('click', e => {
     const btn = e.target.closest('[data-remove]');
     if (btn) toggleSpot(btn.dataset.remove);
   });
   $('goBudget').addEventListener('click', () => $('budget').scrollIntoView({ behavior: 'smooth' }));
-  document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => document.querySelector(btn.dataset.jump).scrollIntoView({ behavior: 'smooth' })));
+
   $('days').addEventListener('input', () => { $('daysValue').textContent = $('days').value + ' 天'; calcBudget(); });
   document.querySelectorAll('.stepper button').forEach(btn => btn.addEventListener('click', () => {
     $('people').value = Math.min(10, Math.max(1, Number($('people').value) + Number(btn.dataset.step)));
     calcBudget();
   }));
-  $('styleOptions').addEventListener('click', e => {
-    const btn = e.target.closest('[data-style]');
-    if (!btn) return;
-    state.style = btn.dataset.style;
-    document.querySelectorAll('#styleOptions button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('#transportRate, #hotelRate, #foodRate, #cap').forEach(el => el.addEventListener('input', calcBudget));
+  $('transport').addEventListener('change', () => {
+    $('transportRate').value = TRANSPORT_PRESET[$('transport').value];
     calcBudget();
   });
-  $('transport').addEventListener('change', calcBudget);
-  $('cap').addEventListener('input', calcBudget);
 
   $('addCustom').addEventListener('click', () => {
     const name = $('customName').value.trim();
@@ -344,21 +529,22 @@ function bindEvents() {
   $('copyBudget').addEventListener('click', () => {
     const names = SPOTS.filter(s => state.selected.has(s.id)).map(s => s.name).join('、') || '未选景点';
     const extra = state.custom.map(c => `${c.name} ${money(c.amount)}`).join('；');
-    copyText(`寻梦丝路 · 甘肃大环线预算\n目的地：${names}\n天数：${$('days').value} 天｜人数：${$('people').value} 人\n合计：${$('totalCost').textContent}${extra ? '\n自定义项：' + extra : ''}`, '预算已复制');
+    copyText(`寻梦丝路 · 甘肃大环线预算\n目的地：${names}\n天数：${$('days').value} 天｜人数：${$('people').value} 人\n住宿 ${$('hotelRate').value} 元/晚｜交通 ${$('transportRate').value} 元/天｜餐饮 ${$('foodRate').value} 元/人/天\n合计：${$('totalCost').textContent}${extra ? '\n自定义项：' + extra : ''}`, '预算已复制');
   });
 
   $('galleryGrid').addEventListener('click', e => {
     const card = e.target.closest('[data-gallery]');
-    if (card) openGallery(Number(card.dataset.gallery));
+    if (card) {
+      const item = GALLERY[Number(card.dataset.gallery)];
+      openPhoto(item.file, item.title, item.desc, item.spot);
+    }
   });
   $('galleryGrid').addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const card = e.target.closest('[data-gallery]');
-    if (card) { e.preventDefault(); openGallery(Number(card.dataset.gallery)); }
+    if (card) { e.preventDefault(); card.click(); }
   });
-  $('detailModal').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeGallery(); });
-  $('modalLocate').addEventListener('click', locateSpot);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('detailModal').hidden) closeGallery(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('layer').hidden) closeLayer(); });
 }
 
 async function copyText(text, msg) {
@@ -373,6 +559,7 @@ async function copyText(text, msg) {
 
 /* ---------- 初始化 ---------- */
 initFilters();
+buildDropdowns();
 renderSpots();
 renderPopular();
 renderItinerary();

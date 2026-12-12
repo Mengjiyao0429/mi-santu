@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="寻梦丝路 · 甘肃大环线导览：热门目的地、景点查询、旅行预算与美景预览。">
+  <meta name="description" content="寻梦丝路 · 甘肃旅游导览：热门目的地、景点查询、旅行预算与美景预览。">
   <title>寻梦丝路 · 甘肃旅游导览</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,12 +11,18 @@
   <header class="site-header" id="top">
     <a class="brand" href="#top"><span class="brand-mark">丝</span><span>寻梦丝路<small>甘肃旅游导览</small></span></a>
     <nav class="nav" aria-label="主导航">
-      <a href="#popular">热门目的地</a>
-      <a href="#query">景点查询</a>
-      <a href="#budget">旅游预算</a>
-      <a href="#gallery">美景预览</a>
+      <div class="nav-item has-drop" id="navPopular">
+        <button class="nav-link" type="button" aria-expanded="false">热门目的地 <i>⌄</i></button>
+        <div class="drop" id="dropPopular"></div>
+      </div>
+      <div class="nav-item has-drop" id="navQuery">
+        <button class="nav-link" type="button" aria-expanded="false">景点查询 <i>⌄</i></button>
+        <div class="drop drop-wide" id="dropCities"></div>
+      </div>
+      <button class="nav-link" type="button" data-scroll="#budget">旅游预算</button>
+      <button class="nav-link" type="button" data-scroll="#gallery">美景预览</button>
     </nav>
-    <a class="header-cta" href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="header-cta" href="#budget">开始规划 →</a>
   </header>
 
   <main>
@@ -30,7 +36,7 @@
           <a class="btn btn-solid" href="#popular">看看热门目的地</a>
           <a class="btn btn-line" href="#query">查景点</a>
         </div>
-        <p class="hero-meta">14 个市州 · 14 处实景景点 · 22 张照片</p>
+        <p class="hero-meta">14 个市州 · 17 处实景景点 · 33 张照片</p>
       </div>
     </section>
 
@@ -38,7 +44,7 @@
       <div class="section-head">
         <span class="eyebrow">01 / 人气</span>
         <h2>热门目的地</h2>
-        <p>挑几处顺眼的先放进行程。评分均来自大众点评，点击卡片即可加入或取消。</p>
+        <p>按大众点评评分从高到低排列。点城市看区县景点，点景点看详细介绍，也可以直接加入行程。</p>
       </div>
       <div class="popular-grid" id="popularGrid"></div>
       <div class="selection-bar">
@@ -51,7 +57,7 @@
       <div class="section-head">
         <span class="eyebrow">02 / 查询</span>
         <h2>甘肃景点查询</h2>
-        <p>按市州和区县逐级筛选，也可以直接输入名称或关键词。评分为大众点评评分。</p>
+        <p>按市州和区县逐级筛选，也可以直接输入名称或关键词。点景点卡片查看详细介绍。</p>
       </div>
 
       <div class="filter-panel">
@@ -96,7 +102,7 @@
       <div class="empty-state" id="emptyState" hidden>这里暂时没有收录的景点，换个地区或关键词试试。</div>
 
       <div class="jump-next">
-        <button class="btn btn-outline btn-sm" type="button" data-jump="#budget">选好了，去算预算 ↓</button>
+        <button class="btn btn-outline btn-sm" type="button" data-scroll="#budget">选好了，去算预算 ↓</button>
       </div>
     </section>
 
@@ -104,7 +110,7 @@
       <div class="section-head">
         <span class="eyebrow">03 / 预算</span>
         <h2>我的旅游预算</h2>
-        <p>先定天数和人数，再把想去的景点加进来。其他花费可以自己补一项，合计会跟着变。</p>
+        <p>定好天数人数，各项单价都可以自己填。门票按所选景点自动算，合计会跟着变。</p>
       </div>
 
       <div class="budget-layout">
@@ -121,23 +127,27 @@
               <button type="button" data-step="1" aria-label="增加人数">+</button>
             </div>
           </div>
-          <div class="form-group">
-            <span class="group-label">出行档次</span>
-            <div class="style-options" id="styleOptions">
-              <button type="button" data-style="economy">经济<small>住宿 ¥140/晚</small></button>
-              <button type="button" class="active" data-style="comfort">舒适<small>住宿 ¥320/晚</small></button>
-              <button type="button" data-style="premium">品质<small>住宿 ¥620/晚</small></button>
+
+          <div class="cost-block">
+            <h3>自己定单价</h3>
+            <p>交通方式只是参考，选了会自动填入单价，金额都能改。</p>
+            <label class="cost-field">
+              <span>交通方式</span>
+              <select id="transport">
+                <option value="self">自驾租车</option>
+                <option value="train">火车 + 当地包车</option>
+                <option value="flight">飞机 + 当地用车</option>
+              </select>
+            </label>
+            <div class="cost-grid">
+              <label class="cost-field"><span>交通（元/天）</span><input type="number" id="transportRate" value="260" min="0" step="10"></label>
+              <label class="cost-field"><span>住宿（元/晚/间）</span><input type="number" id="hotelRate" value="320" min="0" step="10"></label>
+              <label class="cost-field"><span>餐饮（元/人/天）</span><input type="number" id="foodRate" value="150" min="0" step="10"></label>
             </div>
+            <p class="cost-note">住宿按每间住 2 人计算，最后一晚不计；交通按天数计算。</p>
           </div>
-          <div class="form-group">
-            <label for="transport">交通方式</label>
-            <select id="transport">
-              <option value="self">自驾租车（¥260/天）</option>
-              <option value="train">火车 + 当地包车（¥180/天）</option>
-              <option value="flight">飞机 + 当地用车（¥420/天）</option>
-            </select>
-          </div>
-          <div class="form-group">
+
+          <div class="form-group cap-group">
             <label for="cap">预算上限（元，可留空）</label>
             <input type="number" id="cap" min="0" step="100" placeholder="例如 8000">
           </div>
@@ -185,23 +195,14 @@
 
   <footer class="site-footer">
     <span>寻梦丝路 · 甘肃大环线导览</span>
-    <a href="https://github.com/Mengjiyao0429/mi-santu" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    <a href="#top">回到顶部 ↑</a>
   </footer>
 
-  <div class="modal" id="detailModal" hidden aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="美景详情">
-      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
-      <img id="modalImg" src="" alt="">
-      <div class="modal-info">
-        <span class="modal-kicker" id="modalKicker"></span>
-        <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-        <div class="modal-actions">
-          <button class="btn btn-outline btn-sm" type="button" id="modalLocate" hidden>在景点查询中查看 →</button>
-          <a class="modal-download" id="modalDownload" download>下载图片</a>
-        </div>
-      </div>
+  <div class="layer" id="layer" hidden aria-hidden="true">
+    <div class="layer-backdrop" data-close></div>
+    <div class="layer-panel" role="dialog" aria-modal="true" aria-label="详情">
+      <button class="layer-close" type="button" data-close aria-label="关闭">×</button>
+      <div id="layerBody"></div>
     </div>
   </div>
 
