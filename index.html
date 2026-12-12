@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="寻梦丝路 · 甘肃旅游导览：热门目的地、景点查询、旅行预算与美景预览。">
-  <title>寻梦丝路 · 甘肃旅游导览</title>
+  <meta name="description" content="旅游到甘肃 · 丝路之旅：热门目的地、景点查询、旅行预算与美景预览。">
+  <title>旅游到甘肃 · 丝路之旅</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header" id="top">
-    <a class="brand" href="#top"><span class="brand-mark">丝</span><span>寻梦丝路<small>甘肃旅游导览</small></span></a>
+    <a class="brand" href="#top"><span class="brand-mark">甘</span><span class="brand-text">旅游到甘肃<small>GANSU · SILK ROAD</small></span></a>
     <nav class="nav" aria-label="主导航">
       <div class="nav-item has-drop" id="navPopular">
         <button class="nav-link" type="button" aria-expanded="false">热门目的地 <i>⌄</i></button>
@@ -22,7 +22,14 @@
       <button class="nav-link" type="button" data-scroll="#budget">旅游预算</button>
       <button class="nav-link" type="button" data-scroll="#gallery">美景预览</button>
     </nav>
-    <a class="header-cta" href="#budget">开始规划 →</a>
+    <div class="nav-item has-drop page-menu">
+      <button class="page-entry" type="button" aria-expanded="false">走进甘肃 <i>⌄</i></button>
+      <div class="drop drop-pages">
+        <a class="page-link" href="gansu.html"><b>甘肃</b><small>全省总览 · 丝路全景</small></a>
+        <a class="page-link" href="lanzhou.html"><b>兰州</b><small>黄河之城 · 金城风情</small></a>
+        <a class="page-link" href="zhangye.html"><b>张掖</b><small>七彩丹霞 · 祁连山下</small></a>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -30,87 +37,66 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner">
         <p class="hero-eyebrow">GANSU · THE SILK ROAD</p>
-        <h1>寻梦丝路<br><span>甘肃大环线</span></h1>
-        <p class="hero-lead">从黄河之滨到敦煌飞天。先看人气去处，再查具体景点，<br>最后把想去的都算进一份自己的旅行预算里。</p>
+        <h1>旅游到甘肃</h1>
+        <p class="hero-lead">从黄河之滨，到敦煌飞天</p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="#popular">看看热门目的地</a>
-          <a class="btn btn-line" href="#query">查景点</a>
+          <a class="btn btn-solid" href="#popular">开启旅程</a>
+          <a class="btn btn-ghost" href="gansu.html">走进甘肃 →</a>
         </div>
         <p class="hero-meta">14 个市州 · 17 处实景景点 · 33 张照片</p>
       </div>
+      <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
     </section>
 
-    <section class="section section-warm" id="popular">
+    <section class="section" id="popular">
       <div class="section-head">
         <span class="eyebrow">01 / 人气</span>
         <h2>热门目的地</h2>
-        <p>按大众点评评分从高到低排列。点城市看区县景点，点景点看详细介绍，也可以直接加入行程。</p>
+        <p>按大众点评评分排序 · 点开看详情</p>
       </div>
       <div class="popular-grid" id="popularGrid"></div>
       <div class="selection-bar">
-        <span>已选 <strong id="selectedCount">0</strong> 处 ｜ 门票合计 <strong id="ticketEstimate">¥0</strong></span>
+        <span>已选 <strong id="selectedCount">0</strong> 处 ｜ 门票 <strong id="ticketEstimate">¥0</strong></span>
         <button class="btn btn-outline btn-sm" type="button" id="goBudget">去算预算 →</button>
       </div>
     </section>
 
-    <section class="section" id="query">
+    <section class="section section-tint" id="query">
       <div class="section-head">
         <span class="eyebrow">02 / 查询</span>
         <h2>甘肃景点查询</h2>
-        <p>按市州和区县逐级筛选，也可以直接输入名称或关键词。点景点卡片查看详细介绍。</p>
+        <p>按市州、区县筛选 · 点开看详情</p>
       </div>
 
       <div class="filter-panel">
         <div class="filter-row">
-          <label class="field field-search">
-            <span>搜索关键词</span>
-            <input type="search" id="keyword" placeholder="例如：莫高窟、丹霞、牛肉面" autocomplete="off">
+          <label class="field field-search"><span>搜索</span>
+            <input type="search" id="keyword" placeholder="莫高窟、丹霞、牛肉面…" autocomplete="off">
           </label>
-          <label class="field">
-            <span>市州</span>
-            <select id="citySelect"></select>
-          </label>
-          <label class="field">
-            <span>区县</span>
-            <select id="districtSelect"></select>
-          </label>
-          <label class="field">
-            <span>等级</span>
+          <label class="field"><span>市州</span><select id="citySelect"></select></label>
+          <label class="field"><span>区县</span><select id="districtSelect"></select></label>
+          <label class="field"><span>等级</span>
             <select id="levelSelect">
-              <option value="">全部</option>
-              <option value="5A">5A 级</option>
-              <option value="4A">4A 级</option>
-              <option value="免费">免费开放</option>
+              <option value="">全部</option><option value="5A">5A 级</option>
+              <option value="4A">4A 级</option><option value="免费">免费开放</option>
             </select>
           </label>
         </div>
-        <div class="chip-block">
-          <span class="chip-label">市州</span>
-          <div class="chips" id="cityChips"></div>
-        </div>
-        <div class="chip-block">
-          <span class="chip-label">区县</span>
-          <div class="chips" id="districtChips"></div>
-        </div>
+        <div class="chip-block"><span class="chip-label">市州</span><div class="chips" id="cityChips"></div></div>
+        <div class="chip-block"><span class="chip-label">区县</span><div class="chips" id="districtChips"></div></div>
       </div>
 
-      <div class="result-bar">
-        <span id="resultCount">共 0 个景点</span>
-        <button class="link-btn" type="button" id="resetFilter">重置筛选 ↺</button>
-      </div>
+      <div class="result-bar"><span id="resultCount">共 0 个景点</span><button class="link-btn" type="button" id="resetFilter">重置 ↺</button></div>
       <div class="spot-grid" id="spotGrid"></div>
-      <div class="empty-state" id="emptyState" hidden>这里暂时没有收录的景点，换个地区或关键词试试。</div>
-
-      <div class="jump-next">
-        <button class="btn btn-outline btn-sm" type="button" data-scroll="#budget">选好了，去算预算 ↓</button>
-      </div>
+      <div class="empty-state" id="emptyState" hidden>换个地区或关键词试试。</div>
+      <div class="jump-next"><button class="btn btn-outline btn-sm" type="button" data-scroll="#budget">选好了，去算预算 ↓</button></div>
     </section>
 
-    <section class="section section-warm" id="budget">
+    <section class="section" id="budget">
       <div class="section-head">
         <span class="eyebrow">03 / 预算</span>
         <h2>我的旅游预算</h2>
-        <p>定好天数人数，各项单价都可以自己填。门票按所选景点自动算，合计会跟着变。</p>
+        <p>单价自己定 · 算一笔清楚的账</p>
       </div>
 
       <div class="budget-layout">
@@ -129,10 +115,8 @@
           </div>
 
           <div class="cost-block">
-            <h3>自己定单价</h3>
-            <p>交通方式只是参考，选了会自动填入单价，金额都能改。</p>
-            <label class="cost-field">
-              <span>交通方式</span>
+            <h3>单价自定</h3>
+            <label class="cost-field"><span>交通方式</span>
               <select id="transport">
                 <option value="self">自驾租车</option>
                 <option value="train">火车 + 当地包车</option>
@@ -144,20 +128,19 @@
               <label class="cost-field"><span>住宿（元/晚/间）</span><input type="number" id="hotelRate" value="320" min="0" step="10"></label>
               <label class="cost-field"><span>餐饮（元/人/天）</span><input type="number" id="foodRate" value="150" min="0" step="10"></label>
             </div>
-            <p class="cost-note">住宿按每间住 2 人计算，最后一晚不计；交通按天数计算。</p>
+            <p class="cost-note">住宿按每间 2 人、最后一晚不计；交通按天数计算。</p>
           </div>
 
           <div class="form-group cap-group">
-            <label for="cap">预算上限（元，可留空）</label>
+            <label for="cap">预算上限（可留空）</label>
             <input type="number" id="cap" min="0" step="100" placeholder="例如 8000">
           </div>
 
           <div class="custom-budget">
-            <h3>自己加一项预算</h3>
-            <p>比如购物、摄影、演出票，上面没列到的都可以写在这里。</p>
+            <h3>自己加一项</h3>
             <div class="custom-inputs">
               <input type="text" id="customName" maxlength="16" placeholder="项目名称">
-              <input type="number" id="customAmount" min="0" step="10" placeholder="金额（元）">
+              <input type="number" id="customAmount" min="0" step="10" placeholder="金额">
               <button class="btn btn-solid btn-sm" type="button" id="addCustom">添加</button>
             </div>
             <ul class="custom-list" id="customList"></ul>
@@ -170,10 +153,9 @@
             <ul class="itinerary-list" id="itineraryList"></ul>
             <div class="itinerary-foot">景点门票 <strong id="itineraryTickets">¥0</strong></div>
           </div>
-
           <div class="result-card">
             <div class="result-head"><span id="perPerson">按 6 天 2 人估算</span></div>
-            <p class="result-hint" id="resultHint">选几处景点，或者自己加一项预算，下面就会给出合计。</p>
+            <p class="result-hint" id="resultHint">选几处景点，或自己加一项，这里给出合计。</p>
             <div class="budget-bars" id="budgetBars" hidden></div>
             <div class="result-total" id="resultTotal" hidden><span>合计</span><strong id="totalCost">¥0</strong></div>
             <p class="budget-status" id="budgetStatus" hidden></p>
@@ -183,19 +165,22 @@
       </div>
     </section>
 
-    <section class="section" id="gallery">
+    <section class="section section-tint" id="gallery">
       <div class="section-head">
         <span class="eyebrow">04 / 风景</span>
         <h2>美景预览</h2>
-        <p>点开一张照片看看它拍的是哪里，也可以直接跳到对应的景点条目。</p>
+        <p>点开大图 · 看看拍的是哪里</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>寻梦丝路 · 甘肃大环线导览</span>
-    <a href="#top">回到顶部 ↑</a>
+    <span>旅游到甘肃 · 丝路之旅</span>
+    <nav class="footer-links">
+      <a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a>
+      <a href="#top">回到顶部 ↑</a>
+    </nav>
   </footer>
 
   <div class="layer" id="layer" hidden aria-hidden="true">

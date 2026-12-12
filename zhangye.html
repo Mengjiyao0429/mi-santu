@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张掖 · 旅游到甘肃</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sub-header">
+    <a class="sub-brand" href="index.html"><span class="sub-brand-mark">甘</span><span class="sub-brand-text">旅游到甘肃<small>GANSU · SILK ROAD</small></span></a>
+    <nav class="sub-nav" aria-label="二级导航">
+      <a href="index.html">首页</a>
+      <a href="gansu.html">甘肃</a>
+      <a href="lanzhou.html">兰州</a>
+      <a class="active" href="zhangye.html">张掖</a>
+    </nav>
+    <a class="sub-back" href="index.html">← 返回首页</a>
+  </header>
+
+  <section class="sub-banner">
+    <div class="sub-banner-bg" style="background-image:url('assets/images/zhangye-danxia.jpg')"></div>
+    <div class="sub-banner-inner">
+      <p class="crumb"><a href="index.html">首页</a> / <a href="gansu.html">甘肃</a> / 张掖</p>
+      <p class="sub-kicker">ZHANGYE · THE RAINBOW MOUNTAINS</p>
+      <h1 class="sub-title">张掖</h1>
+      <p class="sub-lead">不望祁连山顶雪，错把张掖当江南</p>
+    </div>
+    <div class="sub-facts"><div><b>2</b>个区县</div><div><b>3</b>处景点</div><div><b>5A</b>级景区</div></div>
+  </section>
+
+  <section class="sub-section">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">01 / 印象</span>
+      <h2>祁连山下的彩色画廊</h2>
+      <p class="intro-quote">古称甘州，是古丝绸之路重镇。<br>七彩丹霞的色带铺到天边，冰沟丹霞的宫殿式地貌又截然不同。</p>
+    </div>
+    <div class="gallery-strip">
+      <img src="assets/images/zhangye-danxia.jpg" alt="七彩丹霞" data-photo="zhangye-danxia.jpg">
+      <img src="assets/images/danxia-wide.jpg" alt="丹霞全景" data-photo="danxia-wide.jpg">
+      <img src="assets/images/danxia-stairs.jpg" alt="丹霞栈道" data-photo="danxia-stairs.jpg">
+      <img src="assets/images/danxia-bridge.jpg" alt="冰沟丹霞" data-photo="danxia-bridge.jpg">
+    </div>
+  </section>
+
+  <section class="sub-section tint">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">02 / 区县景点</span>
+      <h2>按区县看张掖</h2>
+      <p>点击景点卡片查看详细介绍。</p>
+    </div>
+    <div id="districtList"></div>
+  </section>
+
+  <section class="sub-section">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">03 / 深入</span>
+      <h2>城市专题导航</h2>
+      <p>继续看看甘肃的其他地方。</p>
+    </div>
+    <div class="city-switch">
+      <a class="switch-card" href="gansu.html"><small>PROVINCE</small><b>甘肃</b><span>全省总览</span></a>
+      <a class="switch-card" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 8 处景点</span></a>
+      <a class="switch-card current" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>七彩丹霞 · 当前页</span></a>
+    </div>
+  </section>
+
+  <footer class="sub-footer">
+    <span>旅游到甘肃 · 丝路之旅</span>
+    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a></nav>
+  </footer>
+  <a class="back-top" href="javascript:;" aria-label="回到顶部">↑</a>
+
+  <div class="layer" id="layer" hidden aria-hidden="true">
+    <div class="layer-backdrop" data-close></div>
+    <div class="layer-panel" role="dialog" aria-modal="true" aria-label="详情">
+      <button class="layer-close" type="button" data-close aria-label="关闭">×</button>
+      <div id="layerBody"></div>
+    </div>
+  </div>
+  <script src="page.js"></script>
+  <script>initPage(); renderDistricts('districtList', ZHANGYE);</script>
+</body>
+</html>

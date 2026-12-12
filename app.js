@@ -142,6 +142,7 @@ const GALLERY = [
 ];
 
 const TRANSPORT_PRESET = { self:260, train:180, flight:420 };
+const CITY_PAGE_FILE = { '兰州市':'lanzhou.html', '张掖市':'zhangye.html' };
 const state = { selected: new Set(), custom: [] };
 const $ = (id) => document.getElementById(id);
 const spotById = (id) => SPOTS.find(s => s.id === id);
@@ -292,15 +293,15 @@ function renderPopular() {
       </div>
     </article>`;
   }).join('') + Object.keys(CITY_PAGES).map((name, i) => `
-    <article class="popular-card is-city" data-city="${name}" tabindex="0" role="button">
+    <a class="popular-card is-city" href="${CITY_PAGE_FILE[name]}" aria-label="进入${name}专题页">
       <div class="thumb"><img src="${IMG_BASE}${CITY_PAGES[name].img}" alt="${name}" loading="lazy">
-        <span class="popular-rank">${ranked.length + i + 1}</span><span class="popular-kind">城市专题</span></div>
+        <span class="popular-rank">${ranked.length + i + 1}</span><span class="popular-kind">城市专页</span></div>
       <div class="popular-body">
         <h3>${name}</h3>
-        <div class="popular-place">按区县查看景点 · 点击进入介绍</div>
-        <div class="popular-foot"><span class="dp-score">${CITY_PAGES[name].districts.length} 个区县</span><span class="pick">查看介绍 →</span></div>
+        <div class="popular-place">按区县看景点 · 点击进入</div>
+        <div class="popular-foot"><span class="dp-score">${CITY_PAGES[name].districts.length} 个区县</span><span class="pick">进入专页 →</span></div>
       </div>
-    </article>`).join('');
+    </a>`).join('');
 }
 
 /* ---------- 查询 ---------- */
@@ -479,8 +480,6 @@ function bindEvents() {
     if (addBtn) { e.stopPropagation(); toggleSpot(addBtn.dataset.add); return; }
     const detail = e.target.closest('[data-detail]');
     if (detail) { openSpot(detail.dataset.detail); return; }
-    const city = e.target.closest('[data-city]');
-    if (city) { openCity(city.dataset.city); return; }
     const cityQuery = e.target.closest('[data-city-query]');
     if (cityQuery) { filterByCity(cityQuery.dataset.cityQuery); return; }
     const addDetail = e.target.closest('[data-add-detail]');
@@ -491,7 +490,7 @@ function bindEvents() {
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const el = e.target.closest('[data-detail], [data-city], [data-city-query]');
+    const el = e.target.closest('[data-detail], [data-city-query]');
     if (el && !e.target.closest('button')) { e.preventDefault(); el.click(); }
   });
   $('itineraryList').addEventListener('click', e => {
