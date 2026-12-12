@@ -15,10 +15,13 @@ const DETAIL = {
   'mother': { name:'黄河母亲雕塑', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.5, img:'lanzhou-mother.jpg', tags:['城市雕塑','黄河岸边'], best:'全年', duration:'30 分钟', fee:'免费开放', address:'兰州市七里河区滨河路中段', desc:'以母亲与孩子象征母亲河，是黄河风情线上最具代表性的城市雕塑。', tips:'与中山桥同在滨河路，可步行串联游览。', more:[] },
   'street': { name:'兰州老街', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.3, img:'lanzhou-street.jpg', tags:['夜市美食','仿古街区'], best:'全年', duration:'1–2 小时', fee:'免费开放', address:'兰州市七里河区马滩', desc:'青砖灰瓦的街巷，夜里灯笼亮起格外热闹，是集美食与夜景于一体的仿古街区。', tips:'傍晚后人最多，小吃集中在主街两侧。', more:['lanzhou-street-night.jpg'] },
   'tower': { name:'黄河楼', city:'兰州市', district:'七里河区', level:'免费', price:0, rating:4.2, img:'lanzhou-tower.jpg', tags:['仿古楼阁','黄河风光'], best:'全年', duration:'1 小时', fee:'登楼以现场为准', address:'兰州市七里河区黄河岸边', desc:'黄河岸边的仿古楼阁，登楼远眺水色天光，是黄河风情线上的新地标。', tips:'与黄河母亲雕塑、兰州老街顺路。', more:['lanzhou-tower-day.jpg'] },
-  'danxia': { name:'张掖七彩丹霞', city:'张掖市', district:'临泽县', level:'5A', price:75, rating:4.8, img:'zhangye-danxia.jpg', tags:['彩色丘陵','摄影胜地'], best:'6–9 月', duration:'2–3 小时', fee:'门票 ¥75 + 观光车 ¥20', address:'张掖市临泽县倪家营镇南台村', desc:'层理交错的山体如同打翻的调色盘，是国内唯一的丹霞地貌与彩色丘陵复合区，日落时分最出片。', tips:'景区内有 4 个观景台，建议乘观光车串联；雨后晴天色彩最艳丽。', more:['danxia-peak.jpg','danxia-wide.jpg','danxia-stairs.jpg'] },
+  'danxia': { name:'张掖七彩丹霞', city:'张掖市', district:'临泽县', level:'5A', price:75, rating:4.8, img:'zhangye-danxia.jpg', tags:['彩色丘陵','摄影胜地','世界十大神奇地理奇观'], best:'6–9 月', duration:'3–4 小时', fee:'门票 ¥75 + 观光车 ¥20', address:'张掖市临泽县倪家营镇南台村', desc:'层理交错的山体如同打翻的调色盘，是国内唯一的丹霞地貌与彩色丘陵复合区，日落时分最出片。', tips:'景区内有 4 个观景台，建议乘观光车串联；雨后晴天色彩最艳丽。另可进入专题页深入了解。', more:['danxia-aerial-view.jpg','danxia-viewpoint.jpg','danxia-sunset-glow.jpg','danxia-visitors.jpg'] },
   'danxia-town': { name:'丹霞口文旅小镇', city:'张掖市', district:'临泽县', level:'免费', price:0, rating:4.2, img:'danxia-gate.jpg', tags:['民俗街区','夜市'], best:'5–10 月', duration:'1–2 小时', fee:'免费开放', address:'张掖市临泽县丹霞口', desc:'七彩丹霞景区旁的文旅小镇，汇集小吃、民俗表演与特色住宿，是游丹霞后的落脚处。', tips:'晚间有民俗演出，旺季建议提前订房。', more:[] },
   'danxia-ice': { name:'冰沟丹霞', city:'张掖市', district:'肃南县', level:'4A', price:60, rating:4.6, img:'danxia-bridge.jpg', tags:['丹霞地貌','宫殿式'], best:'5–9 月', duration:'2 小时', fee:'¥60', address:'张掖市肃南县康乐乡', desc:'以"宫殿式"丹霞著称，窗棂宫殿式地貌造型奇特，与七彩丹霞相距不远却风格迥异。', tips:'游客比七彩丹霞少，适合安静看地貌；可与七彩丹霞安排同一天。', more:['danxia-stairs.jpg'] },
   'dafo': { name:'张掖大佛寺', city:'张掖市', district:'甘州区', level:'4A', price:40, rating:4.6, img:'dafo-temple.jpg', tags:['西夏古刹','室内大佛'], best:'全年', duration:'1–2 小时', fee:'门票以现场为准', address:'张掖市甘州区民主西街大佛寺巷', desc:'始建于西夏，寺内安卧全国最大的室内泥塑卧佛，身长 34.5 米，被誉为「塞上名刹，佛国胜境」。', tips:'在张掖市区内，步行可达；寺内禁止拍照。', more:['dafo-pagoda.jpg','dafo-hall.jpg'] },
+  'gulou': { name:'张掖鼓楼', city:'张掖市', district:'甘州区', level:'省级文保', price:0, rating:4.4, img:'zhangye-gulou.jpg', tags:['城市地标','明代古楼'], best:'全年', duration:'40 分钟', fee:'外观免费', address:'张掖市甘州区中心钟鼓楼广场', desc:'始建于明洪武年间，三重檐十字歇山顶立于城中央，是张掖古城的几何中心，也是这座城市最鲜明的标志。', tips:'夜间灯光亮起时最美；与市内大佛寺、木塔寺可步行串联。', more:['zhangye-gulou-side.jpg'] },
+  'muta': { name:'木塔寺（万寿寺）', city:'张掖市', district:'甘州区', level:'省级文保', price:0, rating:4.2, img:'zhangye-muta.jpg', tags:['千年木塔','古刹'], best:'全年', duration:'1 小时', fee:'外观免费', address:'张掖市甘州区县府街', desc:'寺内木塔始建于北周，为八角七级楼阁式木构塔，与鼓楼、大佛寺同为甘州古城的重要遗存。', tips:'塔身木构精细，适合午后光线拍照；请爱护文物。', more:[] },
+  'wetland': { name:'张掖国家湿地公园', city:'张掖市', district:'甘州区', level:'4A', price:0, rating:4.3, img:'zhangye-wetland.jpg', tags:['戈壁水乡','观鸟湿地'], best:'5–9 月', duration:'2 小时', fee:'免费开放', address:'张掖市甘州区北部', desc:'戈壁深处的一片水乡，芦苇荡与湖泊交织，是祁连山雪水滋养的城市湿地，也被称作「塞上江南」。', tips:'清晨与傍晚适合观鸟和散步；夏季注意防蚊。', more:['zhangye-wetland-water.jpg'] },
   'pingshan': { name:'平山湖大峡谷', city:'张掖市', district:'甘州区', level:'4A', price:100, rating:4.6, img:'pingshan-sunset.jpg', tags:['峡谷地貌','探险徒步'], best:'5–10 月', duration:'3–4 小时', fee:'门票以现场为准', address:'张掖市甘州区平山湖乡', desc:'红色砂岩经亿万年风蚀水切，形成纵横交错的峡谷与陡崖，被称作「比科罗拉多更震撼」的地质奇观。', tips:'景区较大需乘观光车；穿防滑鞋，注意防晒补水。', more:['pingshan-canyon.jpg'] },
   'mati': { name:'马蹄寺石窟', city:'张掖市', district:'肃南县', level:'4A', price:55, rating:4.5, img:'mati-temple.jpg', tags:['石窟寺','祁连山下'], best:'5–9 月', duration:'3 小时', fee:'门票以现场为准', address:'张掖市肃南县马蹄藏族乡', desc:'依祁连山而凿的石窟群，洞窟、寺院与峭壁融为一体，三十三天石窟沿崖壁层层而上，蔚为壮观。', tips:'海拔较高，早晚偏凉；石窟台阶较陡，注意安全。', more:['mati-valley.jpg'] },
   'qilian': { name:'祁连山雪景', city:'张掖市', district:'肃南县', level:'自然风光', price:0, rating:4.7, img:'qilian-snow.jpg', tags:['雪山牧场','风光摄影'], best:'11 月–次年 3 月', duration:'半天', fee:'沿途观景免费', address:'张掖市肃南县祁连山沿线', desc:'雪后祁连群峰披银，牧场与山峦间牧群点点，是张掖最苍茫壮阔的北国风光。', tips:'冬季路面结冰，自驾需备防滑链；注意保暖。', more:[] },
@@ -112,8 +115,8 @@ const LANZHOU = [
     { id:'xinglong' }, { id:'shichuan' } ] }
 ];
 const ZHANGYE = [
-  { name:'甘州区', note:'张掖市区 · 2 处', spots:[
-    { id:'dafo' }, { id:'pingshan' } ] },
+  { name:'甘州区', note:'张掖市区 · 5 处', spots:[
+    { id:'dafo' }, { id:'gulou' }, { id:'muta' }, { id:'wetland' }, { id:'pingshan' } ] },
   { name:'临泽县', note:'七彩丹霞所在地 · 2 处', spots:[
     { id:'danxia' }, { id:'danxia-town' } ] },
   { name:'肃南裕固族自治县', note:'石窟、丹霞与雪山 · 3 处', spots:[

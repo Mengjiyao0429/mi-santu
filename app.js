@@ -141,6 +141,18 @@ const GALLERY = [
   { file:'baita-river.jpg', title:'白塔与黄河', desc:'白塔山下的黄河水静静流过。', spot:'baita' }
 ];
 
+/* 「走进甘肃」下拉里的热门推荐：自然、人文、美食兼顾 */
+const RECOMMENDS = [
+  { name:'张掖七彩丹霞', type:'自然奇观', href:'danxia.html', img:'zhangye-danxia.jpg' },
+  { name:'敦煌莫高窟', type:'世界遗产', id:'mogao', img:'mogao-cliff.jpg' },
+  { name:'鸣沙山月牙泉', type:'沙漠奇观', id:'yueya', img:'yueya-night.jpg' },
+  { name:'兰州中山桥', type:'黄河地标', id:'zhongshan', img:'lanzhou-bridge-night.jpg' },
+  { name:'雅丹魔鬼城', type:'地貌奇观', id:'yadan', img:'hero-yadan.jpg' },
+  { name:'山丹皇家马场', type:'祁连草原', href:'zhangye.html', img:'shandan-horses.jpg' },
+  { name:'张掖大佛寺', type:'西夏古刹', href:'zhangye.html', img:'dafo-temple.jpg' },
+  { name:'兰州牛肉面', type:'金城味道', href:'lanzhou.html', img:'lanzhou-noodle.jpg' }
+];
+
 const TRANSPORT_PRESET = { self:260, train:180, flight:420 };
 const CITY_PAGE_FILE = { '兰州市':'lanzhou.html', '张掖市':'zhangye.html' };
 const state = { selected: new Set(), custom: [] };
@@ -266,6 +278,16 @@ function buildDropdowns() {
         <span class="drop-score">大众点评 <b>${s.rating}</b></span>
       </button>`).join('')}</div>
     <div class="drop-foot">共 ${ranked.length} 处 · 点击查看详情，评分来自大众点评</div>`;
+
+  if ($('recommendList')) {
+    $('recommendList').innerHTML = RECOMMENDS.map(r => {
+      const attr = r.href ? `href="${r.href}"` : `href="#query" data-recommend="${r.id}"`;
+      return `<a class="recommend-row" ${attr}>
+        <img src="${IMG_BASE}${r.img}" alt="" loading="lazy">
+        <span class="rec-name">${r.name}</span><small>${r.type}</small>
+      </a>`;
+    }).join('');
+  }
 
   const cityNames = Object.keys(CITIES);
   $('dropCities').innerHTML = `
@@ -393,27 +415,51 @@ function calcBudget() {
   $('budgetBars').hidden = !hasPlan;
   $('resultTotal').hidden = !hasPlan;
   $('copyBudget').hidden = !hasPlan;
-  if (!hasPlan) { $('budgetStatus').hidden = true; $('ticketEstimate').textContent = money(0); return; }
+  if (!hasPlan) {
+    $('budgetStatus').hidden = true; $('perPersonResult').hidden = true; $('ticketDetail').hidden = true;
+    $('ticketEstimate').textContent = money(0); return;
+  }
 
-  const tickets = SPOTS.filter(s => state.selected.has(s.id)).reduce((sum, s) => sum + s.price, 0) * people;
+  const chosen = SPOTS.filter(s => state.selected.has(s.id));
+  const spotTickets = chosen.reduce((sum, s) => sum + s.price, 0) * people;
+  const ticketRate = Number($('ticketRate').value) || 0;
+  const extraTickets = ticketRate * people * days;
+  const tickets = spotTickets + extraTickets;
   $('ticketEstimate').textContent = money(tickets);
   const transportRate = Number($('transportRate').value) || 0;
   const hotelRate = Number($('hotelRate').value) || 0;
   const foodRate = Number($('foodRate').value) || 0;
+  const insuranceRate = Number($('insuranceRate').value) || 0;
+  const shoppingRate = Number($('shoppingRate').value) || 0;
   const transport = transportRate * days;
   const hotel = hotelRate * Math.ceil(people / 2) * Math.max(0, days - 1);
   const food = foodRate * people * days;
+  const insurance = insuranceRate * people;
+  const shopping = shoppingRate;
   const customSum = state.custom.reduce((sum, item) => sum + item.amount, 0);
-  const total = tickets + transport + hotel + food + customSum;
+  const total = tickets + transport + hotel + food + insurance + shopping + customSum;
   const parts = [
     ['门票', tickets, 'c1'], ['交通', transport, 'c2'], ['住宿', hotel, 'c3'],
-    ['餐饮', food, 'c4'],
+    ['餐饮', food, 'c4'], ['保险', insurance, 'c6'], ['购物', shopping, 'c7'],
     ...state.custom.map(item => [item.name, item.amount, 'c5'])
-  ];
+  ].filter(([, val]) => val > 0);
   $('itineraryTickets').textContent = money(tickets);
   $('totalCost').textContent = money(total);
   $('budgetBars').innerHTML = parts.map(([label, val, cls]) => `
     <div class="bar-row"><span>${label}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${total ? Math.max(1, val / total * 100) : 0}%"></div></div><span>${money(val)}</span></div>`).join('');
+
+  // 门票明细
+  if (chosen.length) {
+    $('ticketDetail').hidden = false;
+    $('ticketDetail').innerHTML = `<div class="ticket-detail-head">门票明细 <span>${people} 人</span></div>` +
+      chosen.map(s => `<div class="ticket-line"><span>${s.name}</span><span>${s.price ? money(s.price) + ' × ' + people : '免费'}</span></div>`).join('') +
+      (extraTickets ? `<div class="ticket-line"><span>每日门票预算</span><span>${money(extraTickets)}</span></div>` : '');
+  } else { $('ticketDetail').hidden = true; }
+
+  // 人均与日均
+  $('perPersonResult').hidden = false;
+  $('perPersonCost').textContent = money(total / people);
+  $('perDayCost').textContent = money(total / days);
 
   const status = $('budgetStatus');
   status.hidden = !cap;
@@ -482,6 +528,17 @@ function bindEvents() {
     if (detail) { openSpot(detail.dataset.detail); return; }
     const cityQuery = e.target.closest('[data-city-query]');
     if (cityQuery) { filterByCity(cityQuery.dataset.cityQuery); return; }
+    const rec = e.target.closest('[data-recommend]');
+    if (rec) {
+      e.preventDefault();
+      const s = spotById(rec.dataset.recommend);
+      if (s) {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('open'));
+        $('keyword').value = s.name; $('citySelect').value = ''; $('districtSelect').value = ''; $('levelSelect').value = '';
+        updateDistricts(); renderSpots(); $('query').scrollIntoView({ behavior:'smooth' });
+      }
+      return;
+    }
     const addDetail = e.target.closest('[data-add-detail]');
     if (addDetail) { toggleSpot(addDetail.dataset.addDetail); openSpot(addDetail.dataset.addDetail); return; }
     const photo = e.target.closest('[data-photo]');
@@ -504,7 +561,7 @@ function bindEvents() {
     $('people').value = Math.min(10, Math.max(1, Number($('people').value) + Number(btn.dataset.step)));
     calcBudget();
   }));
-  document.querySelectorAll('#transportRate, #hotelRate, #foodRate, #cap').forEach(el => el.addEventListener('input', calcBudget));
+  document.querySelectorAll('#transportRate, #hotelRate, #foodRate, #ticketRate, #insuranceRate, #shoppingRate, #cap').forEach(el => el.addEventListener('input', calcBudget));
   $('transport').addEventListener('change', () => {
     $('transportRate').value = TRANSPORT_PRESET[$('transport').value];
     calcBudget();
@@ -528,7 +585,7 @@ function bindEvents() {
   $('copyBudget').addEventListener('click', () => {
     const names = SPOTS.filter(s => state.selected.has(s.id)).map(s => s.name).join('、') || '未选景点';
     const extra = state.custom.map(c => `${c.name} ${money(c.amount)}`).join('；');
-    copyText(`寻梦丝路 · 甘肃大环线预算\n目的地：${names}\n天数：${$('days').value} 天｜人数：${$('people').value} 人\n住宿 ${$('hotelRate').value} 元/晚｜交通 ${$('transportRate').value} 元/天｜餐饮 ${$('foodRate').value} 元/人/天\n合计：${$('totalCost').textContent}${extra ? '\n自定义项：' + extra : ''}`, '预算已复制');
+    copyText(`旅游到甘肃 · 丝路预算\n目的地：${names}\n天数：${$('days').value} 天｜人数：${$('people').value} 人\n交通 ${$('transportRate').value} 元/天｜住宿 ${$('hotelRate').value} 元/晚｜餐饮 ${$('foodRate').value} 元/人/天｜保险 ${$('insuranceRate').value} 元/人｜购物 ${$('shoppingRate').value} 元\n合计：${$('totalCost').textContent}｜人均：${$('perPersonCost').textContent}｜日均：${$('perDayCost').textContent}${extra ? '\n自定义项：' + extra : ''}`, '预算已复制');
   });
 
   $('galleryGrid').addEventListener('click', e => {

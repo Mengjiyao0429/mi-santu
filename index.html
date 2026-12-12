@@ -27,7 +27,10 @@
       <div class="drop drop-pages">
         <a class="page-link" href="gansu.html"><b>甘肃</b><small>全省总览 · 丝路全景</small></a>
         <a class="page-link" href="lanzhou.html"><b>兰州</b><small>黄河之城 · 金城风情</small></a>
-        <a class="page-link" href="zhangye.html"><b>张掖</b><small>七彩丹霞 · 祁连山下</small></a>
+        <a class="page-link" href="zhangye.html"><b>张掖</b><small>五县一区 · 祁连山下</small></a>
+        <a class="page-link" href="danxia.html"><b>七彩丹霞</b><small>专题讲解 · 答辩推荐</small></a>
+        <div class="drop-subhead">热门景点推荐</div>
+        <div id="recommendList" class="recommend-list"></div>
       </div>
     </div>
   </header>
@@ -127,8 +130,11 @@
               <label class="cost-field"><span>交通（元/天）</span><input type="number" id="transportRate" value="260" min="0" step="10"></label>
               <label class="cost-field"><span>住宿（元/晚/间）</span><input type="number" id="hotelRate" value="320" min="0" step="10"></label>
               <label class="cost-field"><span>餐饮（元/人/天）</span><input type="number" id="foodRate" value="150" min="0" step="10"></label>
+              <label class="cost-field"><span>门票（元/人/天）</span><input type="number" id="ticketRate" value="0" min="0" step="10"></label>
+              <label class="cost-field"><span>保险（元/人）</span><input type="number" id="insuranceRate" value="20" min="0" step="5"></label>
+              <label class="cost-field"><span>购物预算（元）</span><input type="number" id="shoppingRate" value="0" min="0" step="50"></label>
             </div>
-            <p class="cost-note">住宿按每间 2 人、最后一晚不计；交通按天数计算。</p>
+            <p class="cost-note">住宿按每间 2 人、最后一晚不计；交通/门票按天计，保险按人计，购物为整笔预算。门票按 0 时以行程中景点门票为准。</p>
           </div>
 
           <div class="form-group cap-group">
@@ -156,8 +162,10 @@
           <div class="result-card">
             <div class="result-head"><span id="perPerson">按 6 天 2 人估算</span></div>
             <p class="result-hint" id="resultHint">选几处景点，或自己加一项，这里给出合计。</p>
+            <div class="ticket-detail" id="ticketDetail" hidden></div>
             <div class="budget-bars" id="budgetBars" hidden></div>
             <div class="result-total" id="resultTotal" hidden><span>合计</span><strong id="totalCost">¥0</strong></div>
+            <div class="per-person" id="perPersonResult" hidden>人均约 <strong id="perPersonCost">¥0</strong> ｜ 日均约 <strong id="perDayCost">¥0</strong></div>
             <p class="budget-status" id="budgetStatus" hidden></p>
             <button class="btn btn-outline btn-sm" type="button" id="copyBudget" hidden>复制这份预算 ⧉</button>
           </div>
