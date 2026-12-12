@@ -26,42 +26,51 @@
       <h1 class="sub-title">兰州</h1>
       <p class="sub-lead">黄河穿城而过，一碗面唤醒整座金城</p>
     </div>
-    <div class="sub-facts"><div><b>2</b>个区县</div><div><b>8</b>处景点</div><div><b>0</b>元门票</div></div>
+    <div class="sub-facts"><div><b>11</b>处景点</div><div><b>6</b>味小吃</div><div><b>0</b>元门票</div></div>
   </section>
 
   <section class="sub-section">
     <div class="sub-section-head">
       <span class="sub-eyebrow">01 / 印象</span>
       <h2>黄河之滨的金城</h2>
-      <p class="intro-quote">"黄河水绕汉城墙，河上秋风雁几行。"<br>白塔山与中山桥隔河相望，黄河风情线沿着城市铺展开来。</p>
+      <p class="intro-quote">"黄河水绕汉城墙，河上秋风雁几行。"<br>白塔山与中山桥隔河相望，水车吱呀转动，黄河风情线沿着城市铺展开来。</p>
     </div>
     <div class="gallery-strip">
-      <img src="assets/images/lanzhou-bridge-night.jpg" alt="中山桥" data-photo="lanzhou-bridge-night.jpg">
-      <img src="assets/images/baita-aerial.jpg" alt="白塔山" data-photo="baita-aerial.jpg">
-      <img src="assets/images/gansu-museum.jpg" alt="省博物馆" data-photo="gansu-museum.jpg">
-      <img src="assets/images/lanshan-night.jpg" alt="兰山夜景" data-photo="lanshan-night.jpg">
+      <figure><img src="assets/images/lanzhou-bridge-night.jpg" alt="中山桥" data-photo="lanzhou-bridge-night.jpg"><figcaption>中山桥<small>城关区 · 百年铁桥</small></figcaption></figure>
+      <figure><img src="assets/images/shuiche-park.jpg" alt="水车博览园" data-photo="shuiche-park.jpg"><figcaption>水车博览园<small>城关区 · 黄河水车</small></figcaption></figure>
+      <figure><img src="assets/images/gansu-museum.jpg" alt="省博物馆" data-photo="gansu-museum.jpg"><figcaption>甘肃省博物馆<small>七里河区 · 铜奔马</small></figcaption></figure>
+      <figure><img src="assets/images/shichuan-pear.jpg" alt="什川梨园" data-photo="shichuan-pear.jpg"><figcaption>什川梨园<small>皋兰县 · 万亩古梨树</small></figcaption></figure>
     </div>
   </section>
 
   <section class="sub-section tint">
     <div class="sub-section-head">
-      <span class="sub-eyebrow">02 / 区县景点</span>
-      <h2>按区县看兰州</h2>
-      <p>点击景点卡片查看详细介绍。</p>
+      <span class="sub-eyebrow">02 / 按区县看</span>
+      <h2>发现兰州</h2>
+      <p>从城关区的黄河风情线，到榆中、皋兰的近郊山水，点击卡片查看详情。</p>
     </div>
     <div id="districtList"></div>
   </section>
 
+  <section class="sub-section tint">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">03 / 金城味道</span>
+      <h2>兰州的清晨与街头</h2>
+      <p>一碗面唤醒整座城，还有宽粉、酿皮与甜醅子。</p>
+    </div>
+    <div class="food-grid" id="foodList"></div>
+  </section>
+
   <section class="sub-section">
     <div class="sub-section-head">
-      <span class="sub-eyebrow">03 / 深入</span>
+      <span class="sub-eyebrow">04 / 深入</span>
       <h2>城市专题导航</h2>
       <p>继续看看甘肃的其他地方。</p>
     </div>
     <div class="city-switch">
       <a class="switch-card" href="gansu.html"><small>PROVINCE</small><b>甘肃</b><span>全省总览</span></a>
-      <a class="switch-card current" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 当前页</span></a>
-      <a class="switch-card" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>七彩丹霞 · 3 处景点</span></a>
+      <a class="switch-card current" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 11 处景点 · 当前页</span></a>
+      <a class="switch-card" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>五县一区 · 11 处景点</span></a>
     </div>
   </section>
 
@@ -79,6 +88,6 @@
     </div>
   </div>
   <script src="page.js"></script>
-  <script>initPage(); renderDistricts('districtList', LANZHOU);</script>
+  <script>initPage(); renderDistricts('districtList', LANZHOU); renderFoods('foodList');</script>
 </body>
 </html>
