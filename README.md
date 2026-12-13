@@ -21,14 +21,17 @@
 - **实景图片**：二级页新增大佛寺、扁都口、大湖湾、祁连山雪景、马蹄寺、平山湖、山丹马场、水车博览园、什川梨园等实景照片。
 - **走进甘肃下拉**：除甘肃/兰州/张掖/七彩丹霞四个页面入口，还列出自然、人文、美食等多类热门景点推荐，点击可跳专题页或回到查询区筛选。
 - **景点详情**：首页与二级页均可点开景点大图、最佳季节、建议时长、门票、地址与游览提示。
+- **视觉增强**：design.css 使用现代 CSS（color-mix、@property、:has()、容器查询、view-timeline、backdrop-filter、多层阴影与渐变），在保持紧凑布局的前提下提升首屏光影、卡片层次、镀金数字与纸张质感；motion.js 提供滚动入场动效，尊重「减少动态」系统偏好并兼容动态渲染。
 
 ## 目录结构
 
 ```
 index.html / gansu.html / lanzhou.html / zhangye.html / danxia.html   页面
-styles.css                                           共享样式
+styles.css                                           基础样式（紧凑布局）
+design.css                                           视觉增强层（现代 CSS）
 app.js                                               首页逻辑
 page.js                                              二级页共享逻辑
+motion.js                                            滚动动效（渐进增强）
 assets/images/                                       实景图片
 ```
 
