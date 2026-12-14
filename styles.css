@@ -283,18 +283,25 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
   position: absolute;
   left: 0;
   right: 0;
-  top: 58%;
+  top: 62%;
   z-index: 3;
   transform: translateY(-50%);
   padding: 0 32px;
   text-align: center;
 }
 .hero h1 {
-  font-size: clamp(56px, 8.4vw, 108px);
+  font-size: clamp(48px, 7vw, 88px);
   line-height: 1;
   margin: 0;
-  letter-spacing: 8px;
+  letter-spacing: 7px;
   text-shadow: 0 6px 34px rgba(0, 0, 0, .5), 0 2px 10px rgba(0, 0, 0, .34);
+}
+.hero-credit {
+  margin: 16px 0 0;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(255, 248, 235, .92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
 }
 .hero-bottom {
   position: absolute;
@@ -1246,7 +1253,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
   .page-menu { margin-left: auto; }
   .sub-back { margin-left: auto; }
   .hero { min-height: 520px; height: calc(100vh - 64px); }
-  .hero h1 { font-size: clamp(42px, 10.5vw, 62px); letter-spacing: 4px; white-space: nowrap; }
+  .hero h1 { font-size: clamp(38px, 9.5vw, 54px); letter-spacing: 3px; white-space: nowrap; }
+  .hero-credit { font-size: 12px; letter-spacing: 2px; margin-top: 12px; white-space: nowrap; }
   .hero-inner, .sub-banner-inner { padding: 0 20px; }
   .hero-bottom { gap: 10px; padding: 16px 16px 22px; }
   .hero-actions .btn { padding: 7px 13px; font-size: 11px; }
