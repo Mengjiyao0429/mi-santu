@@ -2016,23 +2016,6 @@ function renderBudgetPicker(key = 'all') {
   document.querySelectorAll('#pickerToolbar .chip').forEach(c => c.classList.toggle('active', c.dataset.picker === key));
 }
 
-/* ---------- 首屏视频 ---------- */
-function initHeroVideo() {
-  const poster = document.querySelector('.video-poster');
-  if (!poster) return;
-  poster.addEventListener('click', () => {
-    const box = poster.closest('.hero-video');
-    const frame = box.querySelector('.video-frame');
-    const iframe = frame.querySelector('iframe');
-    const bvid = poster.dataset.bvid || 'BV1Vc1QzYEBD';
-    if (!iframe.src) {
-      iframe.src = `https://player.bilibili.com/player.html?bvid=${encodeURIComponent(bvid)}&page=1&high_quality=1&danmaku=0&autoplay=1`;
-    }
-    poster.hidden = true;
-    frame.hidden = false;
-  });
-}
-
 /* ---------- 滚动显现 ---------- */
 function initReveal() {
   if (!('IntersectionObserver' in window)) return;
@@ -2111,7 +2094,6 @@ if (document.body.dataset.page === 'budget') {
   bindEvents();
   calcBudget();
   initReveal();
-  initHeroVideo();
   if (window.__deepLinkFilter) {
     setTimeout(() => { const q = $('query'); if (q) q.scrollIntoView(); }, 120);
   }
