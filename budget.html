@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2620">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="旅游预算 · 旅游到甘肃">
+  <meta property="og:description" content="旅游到甘肃 · 独立旅行预算页：挑景点、定单价、算总账。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta name="description" content="旅游到甘肃 · 独立旅行预算页：挑景点、定单价、算总账。">
+  <title>旅游预算 · 旅游到甘肃</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="budget">
+  <header class="sub-header">
+    <a class="sub-brand" href="index.html"><span class="sub-brand-mark">甘</span><span class="sub-brand-text">旅游到甘肃<small>GANSU · SILK ROAD</small></span></a>
+    <nav class="sub-nav" aria-label="二级导航">
+      <a href="index.html">首页</a>
+      <a href="gansu.html">甘肃</a>
+      <a href="lanzhou.html">兰州</a>
+      <a href="zhangye.html">张掖</a>
+      <a href="danxia.html">七彩丹霞</a>
+      <a class="active" href="budget.html">预算</a>
+    </nav>
+    <details class="sub-menu">
+      <summary aria-label="打开页面导航">菜单</summary>
+      <nav aria-label="手机导航"><a class="" href="index.html">首页</a><a class="" href="gansu.html">甘肃</a><a class="" href="lanzhou.html">兰州</a><a class="" href="zhangye.html">张掖</a><a class="" href="danxia.html">七彩丹霞</a><a class="active" href="budget.html">预算</a></nav>
+    </details>
+    <a class="sub-back" href="index.html">← 返回首页</a>
+  </header>
+
+  <section class="sub-banner budget-hero">
+    <div class="sub-banner-bg" style="background-image:url('assets/images/hero-yadan.jpg')"></div>
+    <div class="sub-banner-inner">
+      <p class="crumb"><a href="index.html">首页</a> / 旅游预算</p>
+      <p class="sub-kicker">TRAVEL BUDGET · GANSU</p>
+      <h1 class="sub-title">旅游预算</h1>
+      <p class="sub-lead">把想去的地方，算成一场说得清的旅行</p>
+    </div>
+    <div class="sub-facts"><div><b>282</b>处景点</div><div><b>6</b>项花费</div><div><b>1</b>份清单</div></div>
+  </section>
+
+  <section class="sub-section">
+    <div class="budget-intro">
+      <div class="sub-section-head">
+        <span class="sub-eyebrow">01 / 先想好</span>
+        <h2>去甘肃，到底要花多少钱</h2>
+        <p class="intro-quote">从黄河边的牛肉面，到敦煌的飞天与鸣沙山；<br>把心动的地方挑出来，剩下的交给这张预算表。</p>
+      </div>
+      <aside class="budget-intro-aside">
+        <b>这一页能做什么</b>
+        先看景点卡片挑目的地，点开可看最佳季节、建议时长、门票与游览提示；再加入行程，按天数和人数调整交通、住宿、餐饮等单价，实时得到合计、人均与日均。预算上限还能帮你判断会不会超支。
+      </aside>
+    </div>
+  </section>
+
+  <section class="sub-section tint">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">02 / 挑目的地</span>
+      <h2>先选几处想去的景点</h2>
+      <p>点击卡片看介绍，点「加入行程」会自动带入门票预算。也可以回到首页的景点查询里慢慢挑。</p>
+    </div>
+    <div class="spot-picker-toolbar" id="pickerToolbar">
+      <button class="chip active" type="button" data-picker="all">全部精选</button>
+      <button class="chip" type="button" data-picker="nature">自然奇观</button>
+      <button class="chip" type="button" data-picker="culture">人文历史</button>
+      <button class="chip" type="button" data-picker="city">城市烟火</button>
+      <a class="link-btn" href="index.html#query" style="margin-left:auto">去景点查询找更多 →</a>
+    </div>
+    <div class="picker-grid" id="budgetPicker"></div>
+  </section>
+
+  <section class="sub-section">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">03 / 算一笔账</span>
+      <h2>我的旅行预算</h2>
+      <p>单价自己定，结果实时更新。住宿按每间 2 人、最后一晚不计；门票可手动填，也可按行程景点自动带出。</p>
+    </div>
+
+    <div class="budget-page-layout">
+      <div class="budget-form">
+        <div class="form-group">
+          <label for="days">旅行天数 <strong id="daysValue">6 天</strong></label>
+          <input type="range" id="days" min="1" max="15" value="6">
+        </div>
+        <div class="form-group">
+          <label for="people">出行人数</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="减少人数">−</button>
+            <input type="number" id="people" value="2" min="1" max="10" readonly>
+            <button type="button" data-step="1" aria-label="增加人数">+</button>
+          </div>
+        </div>
+
+        <div class="cost-block">
+          <h3>单价自定</h3>
+          <label class="cost-field"><span>交通方式</span>
+            <select id="transport">
+              <option value="self">自驾租车</option>
+              <option value="train">火车 + 当地包车</option>
+              <option value="flight">飞机 + 当地用车</option>
+            </select>
+          </label>
+          <div class="cost-grid">
+            <label class="cost-field"><span>交通（元/天）</span><input type="number" id="transportRate" value="260" min="0" step="10"></label>
+            <label class="cost-field"><span>住宿（元/晚/间）</span><input type="number" id="hotelRate" value="320" min="0" step="10"></label>
+            <label class="cost-field"><span>餐饮（元/人/天）</span><input type="number" id="foodRate" value="150" min="0" step="10"></label>
+            <label class="cost-field"><span>门票（元/人/天）</span><input type="number" id="ticketRate" value="0" min="0" step="10"></label>
+            <label class="cost-field"><span>保险（元/人）</span><input type="number" id="insuranceRate" value="20" min="0" step="5"></label>
+            <label class="cost-field"><span>购物预算（元）</span><input type="number" id="shoppingRate" value="0" min="0" step="50"></label>
+          </div>
+          <p class="cost-note">交通/门票按天计，保险按人计，购物为整笔预算。门票单价为 0 时，以行程中景点门票为准。</p>
+        </div>
+
+        <div class="form-group cap-group">
+          <label for="cap">预算上限（可留空）</label>
+          <input type="number" id="cap" min="0" step="100" placeholder="例如 8000">
+        </div>
+
+        <div class="custom-budget">
+          <h3>自己加一项</h3>
+          <div class="custom-inputs">
+            <input type="text" id="customName" maxlength="16" placeholder="项目名称">
+            <input type="number" id="customAmount" min="0" step="10" placeholder="金额">
+            <button class="btn btn-solid btn-sm" type="button" id="addCustom">添加</button>
+          </div>
+          <ul class="custom-list" id="customList"></ul>
+        </div>
+      </div>
+
+      <div class="budget-side print-area">
+        <div class="print-only print-head"><b>旅游到甘肃 · 丝路之旅</b><span>我的行程与预算</span></div>
+        <div class="itinerary-card">
+          <h3>行程清单 <span id="itineraryCount">0 处</span></h3>
+          <ul class="itinerary-list" id="itineraryList"></ul>
+          <div class="itinerary-foot">景点门票 <strong id="itineraryTickets">¥0</strong></div>
+          <span id="ticketEstimate" hidden>¥0</span>
+        </div>
+        <div class="result-card">
+          <div class="result-head"><span id="perPerson">按 6 天 2 人估算</span></div>
+          <p class="result-hint" id="resultHint">选几处景点，或自己加一项，这里给出合计。</p>
+          <div class="ticket-detail" id="ticketDetail" hidden></div>
+          <div class="budget-bars" id="budgetBars" hidden></div>
+          <div class="result-total" id="resultTotal" hidden><span>合计</span><strong id="totalCost">¥0</strong></div>
+          <div class="per-person" id="perPersonResult" hidden>人均约 <strong id="perPersonCost">¥0</strong> ｜ 日均约 <strong id="perDayCost">¥0</strong></div>
+          <p class="budget-status" id="budgetStatus" hidden></p>
+          <button class="btn btn-outline btn-sm" type="button" id="copyBudget" hidden>复制这份预算 ⧉</button>
+          <button class="btn btn-outline btn-sm" type="button" id="printPlan" hidden>打印 / 存 PDF ⎙</button>
+        </div>
+      </div>
+    </div>
+    <div class="trip-extras" id="tripExtras" hidden></div>
+  </section>
+
+  <section class="sub-section tint">
+    <div class="sub-section-head">
+      <span class="sub-eyebrow">04 / 继续看</span>
+      <h2>预算之外，还有这些故事</h2>
+      <p>算完账，再去看看甘肃的风景与城市专题。</p>
+    </div>
+    <div class="city-switch">
+      <a class="switch-card" href="gansu.html"><small>PROVINCE</small><b>甘肃</b><span>全省总览 · 丝路全景</span></a>
+      <a class="switch-card" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 金城风情</span></a>
+      <a class="switch-card" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>五县一区 · 祁连山下</span></a>
+    </div>
+  </section>
+
+  <footer class="sub-footer">
+    <span>旅游到甘肃 · 丝路之旅</span>
+    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a><a href="danxia.html">七彩丹霞</a></nav>
+      <p class="footer-note">景点信息、门票价格与评分均为出行参考，以景区及平台当日公示为准；部分图片来自公开网络，版权归原作者所有，商用请替换为授权图片。</p>
+  </footer>
+  <a class="back-top" href="javascript:;" aria-label="回到顶部">↑</a>
+
+  <div class="layer" id="layer" hidden aria-hidden="true">
+    <div class="layer-backdrop" data-close></div>
+    <div class="layer-panel" role="dialog" aria-modal="true" aria-label="详情">
+      <button class="layer-close" type="button" data-close aria-label="关闭">×</button>
+      <div id="layerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const top = document.querySelector('.back-top');
+      if (!top) return;
+      top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 500); });
+    })();
+  </script>
+</body>
+</html>

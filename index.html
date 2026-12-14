@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2620">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="旅游到甘肃 · 丝路之旅">
+  <meta property="og:description" content="旅游到甘肃 · 丝路之旅：热门目的地、景点查询、旅行预算与美景预览。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
   <meta name="description" content="旅游到甘肃 · 丝路之旅：热门目的地、景点查询、旅行预算与美景预览。">
   <title>旅游到甘肃 · 丝路之旅</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="design.css">
 </head>
-<body>
+<body data-page="home">
   <header class="site-header" id="top">
     <a class="brand" href="#top"><span class="brand-mark">甘</span><span class="brand-text">旅游到甘肃<small>GANSU · SILK ROAD</small></span></a>
     <nav class="nav" aria-label="主导航">
@@ -20,7 +25,7 @@
         <button class="nav-link" type="button" aria-expanded="false">景点查询 <i>⌄</i></button>
         <div class="drop drop-wide" id="dropCities"></div>
       </div>
-      <button class="nav-link" type="button" data-scroll="#budget">旅游预算</button>
+      <a class="nav-link" href="budget.html">旅游预算</a>
       <button class="nav-link" type="button" data-scroll="#gallery">美景预览</button>
     </nav>
     <div class="nav-item has-drop page-menu">
@@ -30,6 +35,15 @@
         <a class="page-link" href="lanzhou.html"><b>兰州</b><small>黄河之城 · 金城风情</small></a>
         <a class="page-link" href="zhangye.html"><b>张掖</b><small>五县一区 · 祁连山下</small></a>
         <a class="page-link" href="danxia.html"><b>七彩丹霞</b><small>专题讲解 · 答辩推荐</small></a>
+        <a class="page-link" href="budget.html"><b>旅游预算</b><small>独立预算页 · 景点可加入行程</small></a>
+        <div class="drop-subhead mobile-only">本页导航</div>
+        <div class="mobile-nav-links mobile-only">
+          <a href="#popular">人气景点</a><a href="#cities">14 市州</a>
+          <a href="#query">景点查询</a><a href="#budget">预算测算</a>
+          <a href="#gallery">美景预览</a><a href="budget.html">预算专页</a>
+        </div>
+        <div class="drop-subhead">全部市州 · 点开看当地景点</div>
+        <div id="citiesMenu" class="cities-menu"></div>
         <div class="drop-subhead">热门景点推荐</div>
         <div id="recommendList" class="recommend-list"></div>
       </div>
@@ -42,12 +56,13 @@
       <div class="hero-inner">
         <p class="hero-eyebrow">GANSU · THE SILK ROAD</p>
         <h1>旅游到甘肃</h1>
-        <p class="hero-lead">从黄河之滨，到敦煌飞天</p>
+        <p class="hero-lead">从黄河之滨，一路走到敦煌飞天</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#popular">开启旅程</a>
           <a class="btn btn-ghost" href="gansu.html">走进甘肃 →</a>
+          <a class="btn btn-ghost" href="budget.html">算一笔预算 →</a>
         </div>
-        <p class="hero-meta">14 个市州 · 17 处实景景点 · 33 张照片</p>
+        <p class="hero-meta">14 个市州 · 89 个区县 · 282 处景点</p>
       </div>
       <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
     </section>
@@ -55,8 +70,8 @@
     <section class="section" id="popular">
       <div class="section-head">
         <span class="eyebrow">01 / 人气</span>
-        <h2>热门目的地</h2>
-        <p>按大众点评评分排序 · 点开看详情</p>
+        <h2>大家都在去</h2>
+        <p>按人气排好队，点开就能看见它为什么值得跑一趟</p>
       </div>
       <div class="popular-grid" id="popularGrid"></div>
       <div class="selection-bar">
@@ -65,11 +80,20 @@
       </div>
     </section>
 
-    <section class="section section-tint" id="query">
+    <section class="section section-tint" id="cities">
       <div class="section-head">
-        <span class="eyebrow">02 / 查询</span>
-        <h2>甘肃景点查询</h2>
-        <p>按市州、区县筛选 · 点开看详情</p>
+        <span class="eyebrow">02 / 市州</span>
+        <h2>14 个市州，14 种甘肃</h2>
+        <p>从黄河之滨到甘南草原，点开任意一处，看看当地藏着什么</p>
+      </div>
+      <div class="city-grid" id="cityGrid"></div>
+    </section>
+
+    <section class="section" id="query">
+      <div class="section-head">
+        <span class="eyebrow">03 / 查询</span>
+        <h2>找一个你去的地方</h2>
+        <p>按市州和区县慢慢翻，总有一处正好对上你的心意</p>
       </div>
 
       <div class="filter-panel">
@@ -98,9 +122,9 @@
 
     <section class="section" id="budget">
       <div class="section-head">
-        <span class="eyebrow">03 / 预算</span>
-        <h2>我的旅游预算</h2>
-        <p>单价自己定 · 算一笔清楚的账</p>
+        <span class="eyebrow">04 / 预算</span>
+        <h2>出发前，先把账算明白</h2>
+        <p>单价自己定，心里有底才玩得痛快 <a class="link-btn" href="budget.html" style="margin-left:10px">打开预算专页 ↗</a></p>
       </div>
 
       <div class="budget-layout">
@@ -154,7 +178,8 @@
           </div>
         </div>
 
-        <div class="budget-side">
+        <div class="budget-side print-area">
+          <div class="print-only print-head"><b>旅游到甘肃 · 丝路之旅</b><span>我的行程与预算</span></div>
           <div class="itinerary-card">
             <h3>行程清单 <span id="itineraryCount">0 处</span></h3>
             <ul class="itinerary-list" id="itineraryList"></ul>
@@ -169,16 +194,18 @@
             <div class="per-person" id="perPersonResult" hidden>人均约 <strong id="perPersonCost">¥0</strong> ｜ 日均约 <strong id="perDayCost">¥0</strong></div>
             <p class="budget-status" id="budgetStatus" hidden></p>
             <button class="btn btn-outline btn-sm" type="button" id="copyBudget" hidden>复制这份预算 ⧉</button>
+            <button class="btn btn-outline btn-sm" type="button" id="printPlan" hidden>打印 / 存 PDF ⎙</button>
           </div>
         </div>
       </div>
+      <div class="trip-extras" id="tripExtras" hidden></div>
     </section>
 
     <section class="section section-tint" id="gallery">
       <div class="section-head">
-        <span class="eyebrow">04 / 风景</span>
-        <h2>美景预览</h2>
-        <p>点开大图 · 看看拍的是哪里</p>
+        <span class="eyebrow">05 / 风景</span>
+        <h2>先看看，再动身</h2>
+        <p>点开大图 · 看看每一帧拍的是哪里</p>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
@@ -187,9 +214,10 @@
   <footer class="site-footer">
     <span>旅游到甘肃 · 丝路之旅</span>
     <nav class="footer-links">
-      <a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a>
+      <a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a><a href="budget.html">旅游预算</a>
       <a href="#top">回到顶部 ↑</a>
     </nav>
+      <p class="footer-note">景点信息、门票价格与评分均为出行参考，以景区及平台当日公示为准；部分图片来自公开网络，版权归原作者所有，商用请替换为授权图片。</p>
   </footer>
 
   <div class="layer" id="layer" hidden aria-hidden="true">
@@ -201,7 +229,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="motion.js"></script>
+  <a class="back-top" href="javascript:;" aria-label="回到顶部">↑</a>
   <script src="app.js"></script>
 </body>
 </html>

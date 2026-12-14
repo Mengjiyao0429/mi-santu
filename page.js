@@ -36,6 +36,29 @@ const DETAIL = {
 const money = (n) => '¥' + Math.round(n).toLocaleString('zh-CN');
 const $ = (id) => document.getElementById(id);
 
+function initSubReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const els = document.querySelectorAll('.sub-section, .sub-footer');
+  if (!els.length) return;
+  els.forEach(el => el.classList.add('reveal'));
+  // 高度远超一屏的区块不等滚动显现，直接显示，避免永远停在透明态
+  els.forEach(el => { if (el.offsetHeight > window.innerHeight * 1.2) el.classList.add('in'); });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
+  // 兜底：加载后已在视口内但未触发回调的区块直接显示
+  setTimeout(() => {
+    els.forEach(el => {
+      if (!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+    });
+  }, 900);
+  // 再兜底：无论观察器是否生效，2.6 秒后全部显示，避免任何情况下内容空白
+  setTimeout(() => els.forEach(el => el.classList.add('in')), 2600);
+}
+
 function openLayer(html) {
   $('layerBody').innerHTML = html;
   $('layer').hidden = false;
@@ -50,14 +73,15 @@ function closeLayer() {
 function openSpot(id) {
   const s = DETAIL[id];
   if (!s) return;
-  const more = s.more.map(f => `<img src="${IMG_BASE}${f}" alt="${s.name} 实景" data-photo="${f}">`).join('');
+  const moreFiles = [...new Set(s.more)];
+  const more = moreFiles.map(f => `<img src="${IMG_BASE}${f}" alt="${s.name} 实景" data-photo="${f}">`).join('');
   openLayer(`
     <div class="detail-head">
-      <img src="${IMG_BASE}${s.img}" alt="${s.name}">
+      <div class="detail-head-img" data-photo="${s.img}" role="button" tabindex="0" aria-label="查看${s.name}完整大图"><img src="${IMG_BASE}${s.img}" alt="${s.name}"><span class="zoom-hint">点击看完整大图 ⤢</span></div>
       <div class="intro">
         <span class="detail-kicker">${s.city} · ${s.district} · ${s.level === '免费' ? '免费开放' : s.level + ' 级景区'}</span>
         <h2>${s.name}</h2>
-        <div class="detail-score">大众点评 <b>${s.rating}</b> ｜ ${s.price ? money(s.price) + '/人' : '免门票'}</div>
+        <div class="detail-score">参考评分 <b>${s.rating}</b> ｜ ${s.price ? money(s.price) + '/人' : '免门票'}</div>
         <div class="detail-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
       </div>
     </div>
@@ -71,38 +95,60 @@ function openSpot(id) {
       </div>
       <p class="tips"><b>地址：</b>${s.address}</p>
       <p class="tips">${s.tips}</p>
-      ${more ? `<div class="detail-gallery">${more}</div>` : ''}
-      <div class="detail-actions"><button class="btn btn-outline btn-sm" type="button" data-close>返回</button></div>
+      ${more ? `<div class="detail-gallery count-${moreFiles.length}">${more}</div>` : ''}
+      <div class="detail-actions"><a class="btn btn-outline btn-sm" href="https://uri.amap.com/search?keyword=${encodeURIComponent(s.city + ' ' + s.address)}" target="_blank" rel="noopener">地图看位置 ↗</a><button class="btn btn-outline btn-sm" type="button" data-close>返回</button></div>
     </div>`);
 }
 function openPhoto(file) {
   openLayer(`<div class="photo-panel">
-    <img src="${IMG_BASE}${file}" alt="实景照片">
+    <div class="photo-stage" data-photo-zoom><img src="${IMG_BASE}${file}" alt="实景照片"></div>
     <div class="photo-info">
-      <span class="detail-kicker">实景照片</span>
+      <span class="detail-kicker">实景照片 · 点击图片放大</span>
       <h2>甘肃风光</h2>
-      <p>点开细看这里的山水与人文。</p>
-      <div class="photo-actions"><a href="${IMG_BASE}${file}" download>下载图片</a></div>
+      <p>完整呈现，不裁切。点图片可放大细看。</p>
+      <div class="photo-actions"><a href="${IMG_BASE}${file}" download>下载原图</a></div>
     </div>
   </div>`);
 }
 
 function initPage() {
+  initSubReveal();
+  renderProvinceCities();
   document.addEventListener('click', e => {
     const spot = e.target.closest('[data-detail]');
     if (spot) { openSpot(spot.dataset.detail); return; }
+    const cityCard = e.target.closest('[data-open-city]');
+    if (cityCard) { openCityPage(cityCard.dataset.openCity); return; }
+    const zoom = e.target.closest('[data-photo-zoom]');
+    if (zoom) { const panel = zoom.closest('.photo-panel'); if (panel) panel.classList.toggle('zoomed'); return; }
     const photo = e.target.closest('[data-photo]');
     if (photo) { openPhoto(photo.dataset.photo); return; }
     if (e.target.closest('[data-close]')) closeLayer();
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('layer').hidden) closeLayer();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.city-card[data-open-city]')) {
+      e.preventDefault(); e.target.closest('.city-card[data-open-city]').click();
+    }
   });
+  $('layer').addEventListener('wheel', e => {
+    const layer = e.currentTarget;
+    const max = layer.scrollHeight - layer.clientHeight;
+    if (max <= 0) return;
+    if ((e.deltaY > 0 && layer.scrollTop < max) || (e.deltaY < 0 && layer.scrollTop > 0)) {
+      e.preventDefault();
+      layer.scrollTop += e.deltaY;
+    }
+  }, { passive: false });
   const top = document.querySelector('.back-top');
   if (top) {
     top.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
     window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 500));
   }
+  // 手机端菜单：点空白处收起
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.sub-menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  });
 }
 
 /* ---------- 兰州页数据渲染 ---------- */
@@ -160,11 +206,67 @@ function renderDistricts(target, groups) {
           <img src="${IMG_BASE}${s.img}" alt="${s.name}" loading="lazy">
           <div class="info">
             <h4>${s.name}</h4>
-            <div class="meta">大众点评 ${s.rating} · ${s.price ? money(s.price) : '免费'}</div>
+            <div class="meta">参考评分 ${s.rating} · ${s.price ? money(s.price) : '免费'}</div>
             <p>${s.desc}</p>
             <span class="more">查看详情 →</span>
           </div>
         </article>`;
       }).join('')}</div>
     </div>`).join('');
+}
+
+/* ---------- 全省 14 市州（总览页用） ---------- */
+const CITY_META = {
+  '兰州市': { img:'lanzhou-baita.jpg', lead:'黄河从城中流过，一碗牛肉面叫醒整座金城。白塔山与中山桥隔河相望，日子过得又慢又有滋味。', spots:['中山桥','白塔山','甘肃省博物馆','黄河母亲','兰山夜景','兰州老街','牛肉面','黄河楼','水车博览园','五泉山','兴隆山','什川梨园'] },
+  '嘉峪关市': { img:'jiayuguan-fort.jpg', lead:'长城在这里走到尽头。祁连雪山做背景，戈壁做舞台，「天下第一雄关」一站就是六百年。', spots:['嘉峪关关城','悬壁长城','长城第一墩'] },
+  '金昌市': { img:'zijin.jpg', lead:'一座因镍而生的工业城，却在戈壁上种出了大片紫色花海。硬朗与浪漫，在这里奇怪又和谐地并存。', spots:['紫金花城','御山圣容寺','骊靬古城'] },
+  '白银市': { img:'huanghe-shilin.jpg', lead:'黄河在景泰拐出一道大弯，把亿万年的砂岩雕成石林。会宁的会师塔，则记下了另一种壮阔。', spots:['黄河石林','会宁红军会师旧址','寿鹿山'] },
+  '天水市': { img:'maijishan.jpg', lead:'陇上江南，气候温润。麦积山的泥塑在悬崖上笑了千年，伏羲庙的古柏遮出一片清凉。', spots:['麦积山石窟','伏羲庙','南郭寺','玉泉观'] },
+  '武威市': { img:'leitai.jpg', lead:'古称凉州。一匹三足腾空的铜奔马从这里跑向世界，天梯山石窟藏着中国石窟最初的模样。', spots:['雷台汉墓','天梯山石窟','武威文庙','鸠摩罗什寺'] },
+  '张掖市': { img:'zhangye-danxia.jpg', lead:'「不望祁连山顶雪，错把张掖当江南。」七彩丹霞把大地染成调色盘，湿地与马场又把柔软留给了这里。', spots:['七彩丹霞','冰沟丹霞','大佛寺','马蹄寺','平山湖大峡谷','山丹马场'] },
+  '平凉市': { img:'kongtong.jpg', lead:'崆峒山藏在陇东的褶皱里，道教宫观一层层往上，云雾一来，整座山就成了传说里的仙境。', spots:['崆峒山','王母宫','大云寺'] },
+  '酒泉市': { img:'mogao-cliff.jpg', lead:'敦煌属于酒泉。莫高窟的飞天、鸣沙山的月牙、雅丹的落日——中国最像梦境的一块土地。', spots:['莫高窟','鸣沙山月牙泉','雅丹魔鬼城','玉门关','阳关'] },
+  '庆阳市': { img:'beishiku.jpg', lead:'黄土高原深处的周人故里。北石窟寺的佛像刻在崖壁上，安静地守着陇东的风与日头。', spots:['北石窟寺','周祖陵','南梁革命纪念馆'] },
+  '定西市': { img:'guiqingshan.jpg', lead:'渭河从这里出发，贵清山在云雾里若隐若现。陇中的山水，不张扬，却越看越有味道。', spots:['贵清山','渭河源','遮阳山'] },
+  '陇南市': { img:'guanegou.jpg', lead:'甘肃最南边的一块绿洲，气候像江南。官鹅沟的水、万象洞的石，把崎岖的山地揉出了灵气。', spots:['官鹅沟','万象洞','西狭颂','鸡峰山'] },
+  '临夏州': { img:'binglingsi.jpg', lead:'黄河边的回族风情城。八坊十三巷的砖雕藏着手艺人的耐心，刘家峡深处还泊着炳灵寺的千年大佛。', spots:['炳灵寺石窟','八坊十三巷','刘家峡','松鸣岩'] },
+  '甘南州': { img:'zhagana.jpg', lead:'甘肃的高原秘境。拉卜楞寺的金顶、扎尕那的石城、桑科草原的星空，是离天空最近的一片甘肃。', spots:['拉卜楞寺','扎尕那','桑科草原','尕海'] }
+};
+
+function renderProvinceCities() {
+  const wrap = document.getElementById('cityGrid');
+  if (!wrap) return;
+  wrap.innerHTML = Object.keys(CITY_META).map((name, i) => {
+    const c = CITY_META[name];
+    const thumb = c.img
+      ? `<div class="city-card-thumb"><img src="${IMG_BASE}${c.img}" alt="${name}" loading="lazy"></div>`
+      : `<div class="city-card-thumb city-card-glyph" data-glyph="${c.glyph}"><span>${name}</span></div>`;
+    return `<article class="city-card${c.img ? ' has-photo' : ''}" data-open-city="${name}" tabindex="0" role="button">
+      ${thumb}
+      <div class="city-card-body">
+        <div class="city-card-top"><span class="city-card-no">${String(i + 1).padStart(2,'0')}</span><h3>${name}</h3></div>
+        <p>${c.lead}</p>
+        <div class="city-card-foot"><span>${c.spots.length} 处代表景点</span><span class="city-card-go">了解 →</span></div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function openCityPage(name) {
+  const c = CITY_META[name];
+  if (!c) return;
+  const hero = c.img
+    ? `<div class="city-hero"><img src="${IMG_BASE}${c.img}" alt="${name}"><div class="title"><span>GANSU · CITY GUIDE</span><h2>${name}</h2></div></div>`
+    : `<div class="city-hero city-hero-text" data-glyph="${c.glyph}"><div class="title"><span>GANSU · CITY GUIDE</span><h2>${name}</h2></div></div>`;
+  openLayer(`${hero}
+    <p class="city-intro">${c.lead}</p>
+    <div class="city-body">
+      <div class="city-summary"><span>收录 <b>${c.spots.length}</b> 处代表景点</span><span>点下方按钮回首页查询更多</span></div>
+      <div class="district"><div class="district-head"><h3>值得一看</h3><span>${name} · 代表景点</span></div>
+        <div class="spot-chips">${c.spots.map(s => `<span class="spot-chip">${s}</span>`).join('')}</div></div>
+      <div class="detail-actions">
+        <a class="btn btn-solid btn-sm" href="index.html?city=${encodeURIComponent(name)}#query">在景点查询中筛选 ${name} →</a>
+        <button class="btn btn-outline btn-sm" type="button" data-close>返回</button>
+      </div>
+    </div>`);
 }

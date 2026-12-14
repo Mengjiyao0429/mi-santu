@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2620">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="七彩丹霞 · 旅游到甘肃">
+  <meta property="og:description" content="张掖七彩丹霞专题：地貌成因、色彩原理、四大观景台与游览路线。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
   <meta name="description" content="张掖七彩丹霞专题：地貌成因、色彩原理、四大观景台与游览路线。">
   <title>七彩丹霞 · 旅游到甘肃</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="design.css">
 </head>
 <body>
   <header class="sub-header">
@@ -17,7 +22,12 @@
       <a href="lanzhou.html">兰州</a>
       <a href="zhangye.html">张掖</a>
       <a class="active" href="danxia.html">七彩丹霞</a>
+      <a href="budget.html">预算</a>
     </nav>
+    <details class="sub-menu">
+      <summary aria-label="打开页面导航">菜单</summary>
+      <nav aria-label="手机导航"><a class="" href="index.html">首页</a><a class="" href="gansu.html">甘肃</a><a class="" href="lanzhou.html">兰州</a><a class="" href="zhangye.html">张掖</a><a class="active" href="danxia.html">七彩丹霞</a><a class="" href="budget.html">预算</a></nav>
+    </details>
     <a class="sub-back" href="zhangye.html">← 返回张掖</a>
   </header>
 
@@ -34,9 +44,9 @@
 
   <section class="sub-section">
     <div class="sub-section-head">
-      <span class="sub-eyebrow">01 / 是什么</span>
-      <h2>上帝打翻的调色盘</h2>
-      <p class="intro-quote">张掖七彩丹霞是国内唯一的丹霞地貌与彩色丘陵复合区，<br>被《中国国家地理》评为「中国最美的七大丹霞」之一。</p>
+      <span class="sub-eyebrow">01 / 初见</span>
+      <h2>一层一层，像铺开彩虹</h2>
+      <p class="intro-quote">沉积了上亿年的砂岩，被风和水刻出层层色带。<br>这里是国内罕见的丹霞与彩色丘陵复合区，日落时最不像人间。</p>
     </div>
     <div class="feature-grid">
       <article class="feature-card"><span>01</span><h3>彩色丘陵</h3><p>层层叠叠的色带顺着山势起伏，红、黄、白、灰、黑交错，如同大地的年轮。</p></article>
@@ -118,7 +128,8 @@
 
   <footer class="sub-footer">
     <span>旅游到甘肃 · 丝路之旅</span>
-    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a></nav>
+    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="lanzhou.html">兰州</a><a href="zhangye.html">张掖</a><a href="budget.html">预算</a></nav>
+      <p class="footer-note">景点信息、门票价格与评分均为出行参考，以景区及平台当日公示为准；部分图片来自公开网络，版权归原作者所有，商用请替换为授权图片。</p>
   </footer>
   <a class="back-top" href="javascript:;" aria-label="回到顶部">↑</a>
 
@@ -129,7 +140,6 @@
       <div id="layerBody"></div>
     </div>
   </div>
-  <script src="motion.js"></script>
   <script src="page.js"></script>
   <script>initPage();</script>
 </body>

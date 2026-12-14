@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d2620">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="兰州 · 旅游到甘肃">
+  <meta property="og:description" content="兰州旅行指南：中山桥、白塔山、甘肃省博物馆、牛肉面与黄河风情线。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta name="description" content="兰州旅行指南：中山桥、白塔山、甘肃省博物馆、牛肉面与黄河风情线。">
   <title>兰州 · 旅游到甘肃</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="design.css">
 </head>
 <body>
   <header class="sub-header">
@@ -15,7 +21,12 @@
       <a href="gansu.html">甘肃</a>
       <a class="active" href="lanzhou.html">兰州</a>
       <a href="zhangye.html">张掖</a>
+      <a href="budget.html">预算</a>
     </nav>
+    <details class="sub-menu">
+      <summary aria-label="打开页面导航">菜单</summary>
+      <nav aria-label="手机导航"><a class="" href="index.html">首页</a><a class="" href="gansu.html">甘肃</a><a class="active" href="lanzhou.html">兰州</a><a class="" href="zhangye.html">张掖</a><a class="" href="danxia.html">七彩丹霞</a><a class="" href="budget.html">预算</a></nav>
+    </details>
     <a class="sub-back" href="index.html">← 返回首页</a>
   </header>
 
@@ -25,9 +36,9 @@
       <p class="crumb"><a href="index.html">首页</a> / <a href="gansu.html">甘肃</a> / 兰州</p>
       <p class="sub-kicker">LANZHOU · THE YELLOW RIVER CITY</p>
       <h1 class="sub-title">兰州</h1>
-      <p class="sub-lead">黄河穿城而过，一碗面唤醒整座金城</p>
+      <p class="sub-lead">黄河从城中流过，一碗牛肉面叫醒整座金城</p>
     </div>
-    <div class="sub-facts"><div><b>11</b>处景点</div><div><b>6</b>味小吃</div><div><b>0</b>元门票</div></div>
+    <div class="sub-facts"><div><b>11</b>处精选</div><div><b>6</b>味小吃</div><div><b>0</b>元门票</div></div>
   </section>
 
   <section class="sub-section">
@@ -64,20 +75,21 @@
 
   <section class="sub-section">
     <div class="sub-section-head">
-      <span class="sub-eyebrow">04 / 深入</span>
-      <h2>城市专题导航</h2>
-      <p>继续看看甘肃的其他地方。</p>
+      <span class="sub-eyebrow">04 / 继续走</span>
+      <h2>下一站，去哪儿</h2>
+      <p>甘肃还很大，换个地方接着看。</p>
     </div>
     <div class="city-switch">
       <a class="switch-card" href="gansu.html"><small>PROVINCE</small><b>甘肃</b><span>全省总览</span></a>
-      <a class="switch-card current" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 11 处景点 · 当前页</span></a>
-      <a class="switch-card" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>五县一区 · 11 处景点</span></a>
+      <a class="switch-card current" href="lanzhou.html"><small>CITY 01</small><b>兰州</b><span>黄河之城 · 金城风情 · 当前页</span></a>
+      <a class="switch-card" href="zhangye.html"><small>CITY 02</small><b>张掖</b><span>七彩丹霞 · 祁连山下</span></a>
     </div>
   </section>
 
   <footer class="sub-footer">
     <span>旅游到甘肃 · 丝路之旅</span>
-    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="zhangye.html">张掖</a></nav>
+    <nav><a href="index.html">首页</a><a href="gansu.html">甘肃</a><a href="zhangye.html">张掖</a><a href="budget.html">预算</a></nav>
+      <p class="footer-note">景点信息、门票价格与评分均为出行参考，以景区及平台当日公示为准；部分图片来自公开网络，版权归原作者所有，商用请替换为授权图片。</p>
   </footer>
   <a class="back-top" href="javascript:;" aria-label="回到顶部">↑</a>
 
@@ -88,7 +100,6 @@
       <div id="layerBody"></div>
     </div>
   </div>
-  <script src="motion.js"></script>
   <script src="page.js"></script>
   <script>initPage(); renderDistricts('districtList', LANZHOU); renderFoods('foodList');</script>
 </body>
