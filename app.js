@@ -1324,7 +1324,7 @@ const RECOMMENDS = [
 
 const TRANSPORT_PRESET = { self:260, train:180, flight:420 };
 const CITY_PAGE_FILE = { '兰州市':'lanzhou.html', '张掖市':'zhangye.html' };
-const state = { selected: new Set(), custom: [] };
+const state = { selected: new Set(), custom: [], showAllSpots: false };
 const STORAGE_KEY = 'gansu-trip-plan';
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ selected: [...state.selected], custom: state.custom })); } catch (e) {}
@@ -1492,7 +1492,7 @@ function buildDropdowns() {
 
 /* ---------- 热门 ---------- */
 function renderPopular() {
-  const ranked = POPULAR_IDS.map(spotById).filter(Boolean).sort((a, b) => b.rating - a.rating);
+  const ranked = POPULAR_IDS.map(spotById).filter(Boolean).sort((a, b) => b.rating - a.rating).slice(0, 8);
   $('popularGrid').innerHTML = ranked.map((s, i) => {
     const added = state.selected.has(s.id);
     return `<article class="popular-card${added ? ' added' : ''}" data-detail="${s.id}" tabindex="0" role="button">
@@ -1586,17 +1586,15 @@ function renderSpots() {
     return (!kw || text.includes(kw)) && (!city || s.city === city) && (!district || s.district === district) &&
       (!level || (level === '免费' ? s.price === 0 : s.level === level));
   });
-  $('resultCount').textContent = `共 ${list.length} 个景点`;
+  const isFiltered = !!(kw || city || district || level);
+  // 默认只显示两排（10 个 / 5 列）；查询筛选或点“查看全部”后展示完整结果
+  const shown = (!isFiltered && !state.showAllSpots) ? list.slice(0, 10) : list;
+  $('resultCount').textContent = `共 ${list.length} 个景点` + (shown.length < list.length ? ` · 先看 ${shown.length} 处` : '');
   $('emptyState').hidden = list.length > 0;
-  // 根据结果数量选列数，避免最后一行只剩 1 张（孤行）
-  const n = list.length;
-  let cols = 4;
-  for (const c of [4, 3, 2]) {
-    if (n >= c && n % c !== 1) { cols = c; break; }
-  }
-  if (n > 0 && n < 4) cols = n;
-  $('spotGrid').style.setProperty('--cols', cols);
-  $('spotGrid').innerHTML = list.map(s => {
+  const moreWrap = $('moreSpotsWrap');
+  if (moreWrap) moreWrap.hidden = !(!isFiltered && list.length > 10 && !state.showAllSpots);
+  $('spotGrid').style.setProperty('--cols', 5);
+  $('spotGrid').innerHTML = shown.map(s => {
     const added = state.selected.has(s.id);
     const thumb = s.img
       ? `<img src="${IMG_BASE}${s.img}" alt="${s.name}" loading="lazy">`
@@ -1616,6 +1614,7 @@ function renderSpots() {
 }
 function filterByCity(name) {
   closeLayer();
+  state.showAllSpots = false;
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('open'));
   $('keyword').value = '';
   $('citySelect').value = name;
@@ -1644,6 +1643,52 @@ const TRIP_EXTRA = {
   '临夏州': { area: '临夏市 八坊十三巷 / 永靖县', note: '逛八坊住临夏市，看炳灵寺住永靖', goods: [['河州砖雕摆件', '临夏 砖雕'], ['河州盖碗茶', '河州 盖碗茶']] },
   '甘南州': { area: '夏河县 拉卜楞寺 / 合作市', note: '看拉卜楞寺住夏河，去扎尕那可住迭部', goods: [['甘南唐卡', '甘南 唐卡'], ['牦牛肉干', '甘南 牦牛肉干']] }
 };
+
+/* ---------- 首页常驻：文创好礼 + 地图找酒店 ---------- */
+const HOME_GOODS = [
+  ['铜奔马摆件', '武威', 'jd', '铜奔马 文创 摆件'],
+  ['敦煌飞天丝巾', '敦煌', 'tb', '敦煌 飞天 丝巾'],
+  ['夜光杯', '酒泉', 'jd', '酒泉 夜光杯'],
+  ['七彩丹霞文创', '张掖', 'tb', '张掖 丹霞 文创'],
+  ['牛肉面礼盒', '兰州', 'jd', '兰州牛肉面 礼盒'],
+  ['甘南唐卡', '甘南', 'tb', '甘南 唐卡'],
+  ['裕固族手作', '张掖', 'tb', '裕固族 手工艺品'],
+  ['河州砖雕', '临夏', 'tb', '临夏 砖雕 摆件'],
+  ['崆峒山文创', '平凉', 'jd', '崆峒山 文创'],
+  ['庆阳香包', '庆阳', 'tb', '庆阳 香包']
+];
+const HOME_HOTELS = [
+  ['兰州', '南滨河路 / 西关十字'],
+  ['张掖', '甘州区钟鼓楼'],
+  ['敦煌', '沙州夜市 / 鸣沙山'],
+  ['甘南', '夏河县拉卜楞寺'],
+  ['天水', '秦州区伏羲庙'],
+  ['嘉峪关', '雄关区关城路']
+];
+function renderHomeExtras() {
+  const goodsGrid = $('homeGoodsGrid');
+  const hotelGrid = $('homeHotelGrid');
+  if (!goodsGrid || !hotelGrid) return;
+  const jdUrl = kw => `https://search.jd.com/Search?keyword=${encodeURIComponent(kw)}&enc=utf-8`;
+  const tbUrl = kw => `https://s.taobao.com/search?q=${encodeURIComponent(kw)}`;
+  goodsGrid.innerHTML = HOME_GOODS.map(([name, city, platform, kw]) => {
+    const href = platform === 'jd' ? jdUrl(kw) : tbUrl(kw);
+    const shop = platform === 'jd' ? '京东' : '淘宝';
+    return `<a class="goods-tile" href="${href}" target="_blank" rel="noopener">
+      <span class="goods-tile-mark">${name.slice(0, 1)}</span>
+      <span class="goods-tile-info"><b>${name}</b><small>${city} · ${shop}</small></span>
+      <span class="goods-tile-go">↗</span>
+    </a>`;
+  }).join('');
+  hotelGrid.innerHTML = HOME_HOTELS.map(([city, area]) => {
+    const href = `https://uri.amap.com/search?keyword=${encodeURIComponent(city + ' 酒店')}&city=${encodeURIComponent(city)}`;
+    return `<a class="hotel-tile" href="${href}" target="_blank" rel="noopener">
+      <span class="hotel-tile-pin">住</span>
+      <span class="hotel-tile-info"><b>${city}酒店</b><small>${area}</small></span>
+      <span class="hotel-tile-go">地图找 ↗</span>
+    </a>`;
+  }).join('');
+}
 function renderTripExtras() {
   const box = $('tripExtras');
   if (!box) return;
@@ -1868,6 +1913,10 @@ function bindEvents() {
     clearTimeout(keywordTimer);
     keywordTimer = setTimeout(renderSpots, 150);
   });
+  if ($('moreSpots')) $('moreSpots').addEventListener('click', () => {
+    state.showAllSpots = true;
+    renderSpots();
+  });
   $('citySelect').addEventListener('change', () => {
     const cur = $('citySelect').value;
     document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.toggle('active', (c.dataset.city || '') === cur));
@@ -1876,6 +1925,7 @@ function bindEvents() {
   $('districtSelect').addEventListener('change', () => { syncDistrictChips(); renderSpots(); });
   $('levelSelect').addEventListener('change', renderSpots);
   $('resetFilter').addEventListener('click', () => {
+    state.showAllSpots = false;
     $('keyword').value = ''; $('citySelect').value = ''; $('districtSelect').value = ''; $('levelSelect').value = '';
     updateDistricts();
     document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.toggle('active', c.dataset.city === ''));
@@ -2091,6 +2141,7 @@ if (document.body.dataset.page === 'budget') {
   renderItinerary();
   renderCustom();
   renderGallery();
+  renderHomeExtras();
   bindEvents();
   calcBudget();
   initReveal();

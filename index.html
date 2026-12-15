@@ -120,6 +120,7 @@
 
       <div class="result-bar"><span id="resultCount">共 0 个景点</span><button class="link-btn" type="button" id="resetFilter">重置 ↺</button></div>
       <div class="spot-grid" id="spotGrid"></div>
+      <div class="spots-more" id="moreSpotsWrap" hidden><button class="btn btn-outline btn-sm" type="button" id="moreSpots">查看全部景点 ↓</button></div>
       <div class="empty-state" id="emptyState" hidden>换个地区或关键词试试。</div>
       <div class="jump-next"><button class="btn btn-outline btn-sm" type="button" data-scroll="#budget">选好了，去算预算 ↓</button></div>
     </section>
@@ -205,9 +206,33 @@
       <div class="trip-extras" id="tripExtras" hidden></div>
     </section>
 
+    <section class="section" id="goodies">
+      <div class="section-head">
+        <span class="eyebrow">05 / 行前</span>
+        <h2>带一份丝路记忆回家</h2>
+        <p>挑几件文创好礼，选好落脚的酒店，链接直达搜索结果</p>
+      </div>
+      <div class="goodies-layout">
+        <div class="goods-col">
+          <div class="goods-col-head">
+            <span class="goods-badge">礼</span>
+            <div><h3>文创好礼</h3><small>点开直达电商搜索</small></div>
+          </div>
+          <div class="home-goods-grid" id="homeGoodsGrid"></div>
+        </div>
+        <div class="hotel-col">
+          <div class="goods-col-head">
+            <span class="goods-badge hotel-badge">住</span>
+            <div><h3>地图找酒店</h3><small>按落脚城市直达高德地图</small></div>
+          </div>
+          <div class="home-hotel-grid" id="homeHotelGrid"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-tint" id="gallery">
       <div class="section-head">
-        <span class="eyebrow">05 / 风景</span>
+        <span class="eyebrow">06 / 风景</span>
         <h2>先看看，再动身</h2>
         <p>点开大图 · 看看每一帧拍的是哪里</p>
       </div>

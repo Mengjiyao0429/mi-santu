@@ -508,7 +508,8 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
 .result-bar { display: flex; justify-content: space-between; align-items: center; margin: 24px 4px 14px; font-size: 13px; color: var(--ink-soft); }
 .link-btn { border: 0; background: none; color: var(--gold); font-size: 12px; border-radius: 999px; padding: 6px 10px; }
 .link-btn:hover { background: rgba(189,129,71,.1); }
-.spot-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; --cols: 4; }
+.spots-more { display: flex; justify-content: center; margin-top: 22px; }
+.spot-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; --cols: 5; }
 .spot-card {
   display: flex;
   flex-direction: column;
@@ -698,7 +699,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
 .gallery-caption small { display: block; margin-top: 9px; color: var(--gold); font-size: 10px; letter-spacing: 1px; }
 
 /* 14 市州卡片：等宽网格，图片卡与文字卡高度一致 */
-.city-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.city-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
 .city-card {
   display: flex; flex-direction: column;
   background: var(--card);
@@ -709,7 +710,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
   transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease;
 }
 .city-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-.city-card-thumb { position: relative; height: 132px; overflow: hidden; flex: none; }
+.city-card-thumb { position: relative; height: 104px; overflow: hidden; flex: none; }
 .city-card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .city-card:hover .city-card-thumb img { transform: scale(1.07); }
 .city-card-glyph {
@@ -725,15 +726,15 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
 }
 .city-card-glyph span {
   position: relative; z-index: 1;
-  font-family: var(--serif); font-size: 26px; color: var(--gold-2);
-  letter-spacing: 3px; text-shadow: 0 2px 12px rgba(0,0,0,.35);
+  font-family: var(--serif); font-size: 21px; color: var(--gold-2);
+  letter-spacing: 2px; text-shadow: 0 2px 12px rgba(0,0,0,.35);
 }
-.city-card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; flex: 1; }
-.city-card-top { display: flex; align-items: baseline; gap: 9px; }
-.city-card-no { font-family: var(--serif); font-size: 12px; color: var(--gold); }
-.city-card-top h3 { margin: 0; font-size: 19px; }
-.city-card-body p { margin: 8px 0 14px; font-size: 12px; color: var(--ink-soft); line-height: 1.6; flex: 1; }
-.city-card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ink-soft); }
+.city-card-body { padding: 12px 12px 13px; display: flex; flex-direction: column; flex: 1; }
+.city-card-top { display: flex; align-items: baseline; gap: 6px; }
+.city-card-no { font-family: var(--serif); font-size: 10px; color: var(--gold); }
+.city-card-top h3 { margin: 0; font-size: 15px; letter-spacing: 0; }
+.city-card-body p { margin: 7px 0 11px; font-size: 11px; color: var(--ink-soft); line-height: 1.5; flex: 1; }
+.city-card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--ink-soft); }
 .city-card-go { color: var(--gold); font-weight: 600; }
 .spot-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
 .spot-chip { font-size: 13px; color: var(--ink-2); background: rgba(36,90,73,.06); border: 1px solid rgba(36,90,73,.16); border-radius: 999px; padding: 8px 16px; }
@@ -1221,7 +1222,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
 @media (max-width: 1180px) {
   .popular-grid, .picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .spot-grid { --cols: 3 !important; }
-  .city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .city-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .cost-grid { grid-template-columns: repeat(2, 1fr); }
   .view-grid, .origin-flow { grid-template-columns: repeat(2, 1fr); }
   .drop-wide { width: 500px; }
@@ -1232,7 +1233,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
   .nav-link, .sub-nav a { padding: 8px 10px; font-size: 12px; }
   .popular-grid, .overview-grid, .route-grid, .city-switch, .food-grid, .feature-grid, .spot-list, .picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spot-grid { --cols: 2 !important; }
-  .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .city-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gallery-item img { height: 170px; }
   .budget-layout, .budget-page-layout { grid-template-columns: 1fr; }
@@ -1288,6 +1289,57 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
   .custom-inputs .btn { grid-column: span 2; }
 }
 
+
+/* ---------- 首页常驻：文创好礼与地图找酒店 ---------- */
+.goodies-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+.goods-col, .hotel-col {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.goods-col { border-color: rgba(36,90,73,.14); background: rgba(36,90,73,.04); }
+.goods-col-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 13px; border-bottom: 1px solid rgba(36,90,73,.12); }
+.goods-badge {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  background: rgba(36,90,73,.12); color: #245a49;
+}
+.hotel-badge { background: rgba(189,129,71,.18); color: var(--clay); }
+.goods-col-head h3 { margin: 0; font-family: var(--serif); font-size: 17px; letter-spacing: .5px; }
+.goods-col-head small { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-soft); }
+.home-goods-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.home-hotel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.goods-tile, .hotel-tile {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 8px;
+  color: var(--ink-2);
+  transition: .18s ease;
+}
+.goods-tile:hover, .hotel-tile:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(189,129,71,.12); }
+.goods-tile-mark, .hotel-tile-pin {
+  flex: none; width: 26px; height: 26px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--serif); font-size: 15px;
+  background: rgba(189,129,71,.12); color: var(--clay);
+}
+.hotel-tile-pin { font-size: 12px; background: rgba(36,90,73,.1); color: #245a49; }
+.goods-tile-info, .hotel-tile-info { min-width: 0; flex: 1; }
+.goods-tile-info b, .hotel-tile-info b { display: block; font-size: 11.5px; line-height: 1.3; white-space: normal; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.goods-tile-info small, .hotel-tile-info small { display: block; margin-top: 2px; font-size: 10px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.goods-tile-go, .hotel-tile-go { flex: none; font-size: 11px; color: var(--gold); white-space: nowrap; }
+@media (max-width: 1180px) { .home-goods-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .goodies-layout { grid-template-columns: 1fr; }
+  .home-goods-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) { .home-goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- 行前配套：酒店与文创推荐 ---------- */
 .trip-extras {
