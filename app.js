@@ -1655,7 +1655,12 @@ const HOME_GOODS = [
   ['裕固族手作', '张掖', 'tb', '裕固族 手工艺品'],
   ['河州砖雕', '临夏', 'tb', '临夏 砖雕 摆件'],
   ['崆峒山文创', '平凉', 'jd', '崆峒山 文创'],
-  ['庆阳香包', '庆阳', 'tb', '庆阳 香包']
+  ['庆阳香包', '庆阳', 'tb', '庆阳 香包'],
+  ['关城模型', '嘉峪关', 'tb', '嘉峪关 关城 模型'],
+  ['飞天藻井纹样', '敦煌', 'jd', '敦煌 藻井 纹样'],
+  ['伏羲文化摆件', '天水', 'tb', '天水 伏羲 文创'],
+  ['陇南橄榄油', '陇南', 'jd', '陇南 橄榄油'],
+  ['河州盖碗茶', '临夏', 'tb', '河州 盖碗茶']
 ];
 const HOME_HOTELS = [
   ['兰州', '南滨河路 / 西关十字'],
@@ -1663,7 +1668,10 @@ const HOME_HOTELS = [
   ['敦煌', '沙州夜市 / 鸣沙山'],
   ['甘南', '夏河县拉卜楞寺'],
   ['天水', '秦州区伏羲庙'],
-  ['嘉峪关', '雄关区关城路']
+  ['嘉峪关', '雄关区关城路'],
+  ['武威', '凉州区雷台周边'],
+  ['酒泉', '肃州区钟鼓楼'],
+  ['平凉', '崆峒区崆峒山']
 ];
 function renderHomeExtras() {
   const goodsGrid = $('homeGoodsGrid');
@@ -1685,7 +1693,7 @@ function renderHomeExtras() {
     return `<a class="hotel-tile" href="${href}" target="_blank" rel="noopener">
       <span class="hotel-tile-pin">住</span>
       <span class="hotel-tile-info"><b>${city}酒店</b><small>${area}</small></span>
-      <span class="hotel-tile-go">地图找 ↗</span>
+      <span class="hotel-tile-go" aria-label="地图找酒店">↗</span>
     </a>`;
   }).join('');
 }
@@ -1844,7 +1852,8 @@ function calcBudget() {
 
 /* ---------- 美景预览 ---------- */
 function renderGallery() {
-  $('galleryGrid').innerHTML = GALLERY.map((item, i) => `
+  // 首页只展示前 10 张（两排，每排 5 张），其余图片仍保留在数据里供详情弹层使用
+  $('galleryGrid').innerHTML = GALLERY.slice(0, 10).map((item, i) => `
     <figure class="gallery-item" data-gallery="${i}" tabindex="0" role="button">
       <img src="${IMG_BASE}${item.file}" alt="${item.title}" loading="lazy">
       <figcaption class="gallery-caption">
