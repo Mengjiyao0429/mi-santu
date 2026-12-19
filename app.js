@@ -1705,11 +1705,11 @@ function renderTripExtras() {
   const order = Object.keys(CITIES);
   const byCity = {};
   chosen.forEach(s => { (byCity[s.city] = byCity[s.city] || []).push(s); });
-  // 默认展示几座热门落脚城市，选中的景点城市也自动并入，去重后按固定顺序排
-  const defaults = ['兰州市', '张掖市', '酒泉市', '嘉峪关市', '甘南州', '天水市'];
-  const citySet = new Set(defaults);
-  Object.keys(byCity).forEach(c => citySet.add(c));
-  const cities = [...citySet].filter(c => TRIP_EXTRA[c]).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  // 只展示 4 座城市，保持 2×2 布局：选中的景点城市优先，再用默认热门城市补齐
+  const defaults = ['兰州市', '张掖市', '酒泉市', '嘉峪关市'];
+  const picked = Object.keys(byCity).filter(c => TRIP_EXTRA[c]);
+  const citySet = new Set([...picked, ...defaults]);
+  const cities = [...citySet].filter(c => TRIP_EXTRA[c]).slice(0, 4).sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const mapUrl = (city, area) => `https://uri.amap.com/search?keyword=${encodeURIComponent(area.replace(/[\/／]/g, ' ').replace(/\s+/g, ' ').trim() + ' 酒店')}&city=${encodeURIComponent(city)}`;
   const jdUrl = kw => `https://search.jd.com/Search?keyword=${encodeURIComponent(kw)}&enc=utf-8`;
   const tbUrl = kw => `https://s.taobao.com/search?q=${encodeURIComponent(kw)}`;
