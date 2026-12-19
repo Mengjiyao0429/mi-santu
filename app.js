@@ -1628,20 +1628,20 @@ function filterByCity(name) {
 
 /* ---------- 行前配套：酒店与文创 ---------- */
 const TRIP_EXTRA = {
-  '兰州市': { area: '南滨河路 / 西关十字', note: '看中山桥、白塔山步行可达', goods: [['铜奔马文创', '铜奔马 文创'], ['牛肉面礼盒', '兰州牛肉面 礼盒']] },
-  '嘉峪关市': { area: '雄关区 关城路 / 迎宾路', note: '距嘉峪关关城约 10 分钟车程', goods: [['关城文创', '嘉峪关关城 文创'], ['长城主题礼品', '长城 文创 礼品']] },
+  '兰州市': { area: '南滨河路 / 西关十字', note: '看中山桥、白塔山步行可达', goods: [['铜奔马文创', '铜奔马 文创'], ['牛肉面礼盒', '兰州牛肉面 礼盒'], ['黄河母亲摆件', '黄河母亲 文创'], ['刻葫芦', '兰州 刻葫芦']] },
+  '嘉峪关市': { area: '雄关区 关城路 / 迎宾路', note: '距嘉峪关关城约 10 分钟车程', goods: [['关城文创', '嘉峪关关城 文创'], ['长城主题礼品', '长城 文创 礼品'], ['丝路驼铃摆件', '丝路 骆驼 摆件']] },
   '金昌市': { area: '金川区 新华路 / 紫金花海', note: '看花海和逛市区都方便', goods: [['薰衣草香包', '薰衣草 香包'], ['骊靬文创', '骊靬 文创']] },
   '白银市': { area: '景泰县 黄河石林 / 白银区', note: '游黄河石林住景泰更近', goods: [['黄河石林文创', '黄河石林 文创'], ['会宁红色纪念品', '会宁会师 纪念品']] },
-  '天水市': { area: '秦州区 伏羲庙 / 麦积区', note: '市区吃住便利，去麦积山约 40 分钟', goods: [['麦积山文创', '麦积山 文创'], ['伏羲文化礼品', '伏羲 文创']] },
-  '武威市': { area: '凉州区 雷台 / 南关十字', note: '步行可达雷台与文庙', goods: [['铜奔马文创', '铜奔马 文创'], ['凉州葡萄酒', '武威 葡萄酒']] },
-  '张掖市': { area: '甘州区 钟鼓楼 / 临泽县 丹霞', note: '看丹霞住临泽，逛古城住甘州', goods: [['丹霞文创', '张掖丹霞 文创'], ['裕固族手作', '裕固族 手工艺品']] },
+  '天水市': { area: '秦州区 伏羲庙 / 麦积区', note: '市区吃住便利，去麦积山约 40 分钟', goods: [['麦积山文创', '麦积山 文创'], ['伏羲文化礼品', '伏羲 文创'], ['甘谷辣椒礼盒', '甘谷 辣椒 礼盒']] },
+  '武威市': { area: '凉州区 雷台 / 南关十字', note: '步行可达雷台与文庙', goods: [['铜奔马文创', '铜奔马 文创'], ['凉州葡萄酒', '武威 葡萄酒'], ['天马主题摆件', '马踏飞燕 摆件']] },
+  '张掖市': { area: '甘州区 钟鼓楼 / 临泽县 丹霞', note: '看丹霞住临泽，逛古城住甘州', goods: [['丹霞文创', '张掖丹霞 文创'], ['裕固族手作', '裕固族 手工艺品'], ['大佛寺拓片', '张掖 大佛寺 文创']] },
   '平凉市': { area: '崆峒区 崆峒古镇', note: '上崆峒山最方便', goods: [['崆峒山文创', '崆峒山 文创'], ['平凉剪纸', '平凉 剪纸']] },
-  '酒泉市': { area: '敦煌市 沙州夜市 / 鸣沙山', note: '逛夜市、去莫高窟都顺路', goods: [['飞天文创', '敦煌 飞天 文创'], ['酒泉夜光杯', '酒泉 夜光杯']] },
+  '酒泉市': { area: '敦煌市 沙州夜市 / 鸣沙山', note: '逛夜市、去莫高窟都顺路', goods: [['飞天文创', '敦煌 飞天 文创'], ['酒泉夜光杯', '酒泉 夜光杯'], ['莫高窟藻井丝巾', '敦煌 藻井 丝巾'], ['鸣沙山摆件', '敦煌 鸣沙山 文创']] },
   '庆阳市': { area: '西峰区 市中心 / 庆城县', note: '看北石窟寺住西峰更便利', goods: [['庆阳香包', '庆阳 香包'], ['庆阳剪纸', '庆阳 剪纸']] },
   '定西市': { area: '安定区 市中心 / 漳县', note: '去贵清山住漳县更近', goods: [['洮砚', '洮砚'], ['岷县当归礼盒', '岷县 当归']] },
   '陇南市': { area: '武都区 市中心 / 宕昌县', note: '游官鹅沟住宕昌', goods: [['陇南橄榄油', '陇南 橄榄油'], ['官鹅沟文创', '官鹅沟 文创']] },
   '临夏州': { area: '临夏市 八坊十三巷 / 永靖县', note: '逛八坊住临夏市，看炳灵寺住永靖', goods: [['河州砖雕摆件', '临夏 砖雕'], ['河州盖碗茶', '河州 盖碗茶']] },
-  '甘南州': { area: '夏河县 拉卜楞寺 / 合作市', note: '看拉卜楞寺住夏河，去扎尕那可住迭部', goods: [['甘南唐卡', '甘南 唐卡'], ['牦牛肉干', '甘南 牦牛肉干']] }
+  '甘南州': { area: '夏河县 拉卜楞寺 / 合作市', note: '看拉卜楞寺住夏河，去扎尕那可住迭部', goods: [['甘南唐卡', '甘南 唐卡'], ['牦牛肉干', '甘南 牦牛肉干'], ['藏式手串', '甘南 藏式 手串']] }
 };
 
 /* ---------- 首页常驻：文创好礼 + 地图找酒店 ---------- */
@@ -1701,12 +1701,15 @@ function renderTripExtras() {
   const box = $('tripExtras');
   if (!box) return;
   const chosen = SPOTS.filter(s => state.selected.has(s.id));
-  if (!chosen.length) { box.hidden = true; box.innerHTML = ''; return; }
   // 按市州归并，保持 CITIES 的固定顺序
   const order = Object.keys(CITIES);
   const byCity = {};
   chosen.forEach(s => { (byCity[s.city] = byCity[s.city] || []).push(s); });
-  const cities = Object.keys(byCity).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  // 默认展示几座热门落脚城市，选中的景点城市也自动并入，去重后按固定顺序排
+  const defaults = ['兰州市', '张掖市', '酒泉市', '嘉峪关市', '甘南州', '天水市'];
+  const citySet = new Set(defaults);
+  Object.keys(byCity).forEach(c => citySet.add(c));
+  const cities = [...citySet].filter(c => TRIP_EXTRA[c]).sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const mapUrl = (city, area) => `https://uri.amap.com/search?keyword=${encodeURIComponent(area.replace(/[\/／]/g, ' ').replace(/\s+/g, ' ').trim() + ' 酒店')}&city=${encodeURIComponent(city)}`;
   const jdUrl = kw => `https://search.jd.com/Search?keyword=${encodeURIComponent(kw)}&enc=utf-8`;
   const tbUrl = kw => `https://s.taobao.com/search?q=${encodeURIComponent(kw)}`;
@@ -1714,7 +1717,7 @@ function renderTripExtras() {
     const e = TRIP_EXTRA[city];
     if (!e) return '';
     return `<div class="col-block">
-        <div class="col-city"><b>${city}</b><span>${byCity[city].length} 处景点</span></div>
+        <div class="col-city"><b>${city}</b><span>${byCity[city] ? byCity[city].length + ' 处景点' : '热门推荐'}</span></div>
         <p class="col-area">${e.area}</p>
         <p class="col-note">${e.note}</p>
         <a class="extra-btn" href="${mapUrl(city, e.area)}" target="_blank" rel="noopener">地图找酒店 ↗</a>
@@ -1736,7 +1739,7 @@ function renderTripExtras() {
       </div>
       <span class="extras-count">${cities.length} 座城市</span>
     </div>
-    <p class="extras-note">根据你选中的景点所在城市生成，点链接跳到地图或电商平台的搜索结果页，价格与库存以平台为准。</p>
+    <p class="extras-note">精选热门落脚城市，并自动加入你选中的景点城市；点链接跳到地图或电商平台的搜索结果页，价格与库存以平台为准。</p>
     <div class="extras-cols">
       <section class="extras-col extras-col-hotel">
         <div class="extras-col-head">
@@ -2150,7 +2153,6 @@ if (document.body.dataset.page === 'budget') {
   renderItinerary();
   renderCustom();
   renderGallery();
-  renderHomeExtras();
   bindEvents();
   calcBudget();
   initReveal();
